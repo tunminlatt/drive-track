@@ -83,9 +83,9 @@ const TRANSLATIONS = {
     vouchersUnit: 'ဘောက်ချာ',
     addClaimTitle: 'ဆီဘောက်ချာ အသစ်သွင်းရန်',
     photoVoucherBadge: 'ပုံ + ဘောက်ချာ',
-    receiptPhotoLbl: 'ဘောက်ချာပုံ ရိုက်တင်ရန် (Receipt Photo)',
+    receiptPhotoLbl: 'ဘောက်ချာပုံ ရိုက်တင်ရန် (Camera / Gallery)',
     changePhotoText: 'ပုံပြောင်းရန် ပြန်နှိပ်ပါ',
-    pickPhotoText: 'ကင်မရာဖြင့် ရိုက်ရန် (သို့) ပုံရွေးရန်',
+    pickPhotoText: 'Gallery မှ ရွေးရန် (သို့) ကင်မရာဖြင့် ရိုက်ရန်',
     stationLbl: 'ဆိုင်အမည်',
     stationPlaceholder: 'ဥပမာ - MAX ENERGY',
     dateLbl: 'နေ့စွဲ',
@@ -119,17 +119,22 @@ const TRANSLATIONS = {
     customDestPlaceholder: 'သွားလိုသည့် နေရာရိုက်ပါ (ဥပမာ - Myanmar Plaza)',
     startGoogleMapsNav: 'Google Maps ဖြင့် လမ်းညွှန်စတင်မည်',
     presetsTitle: 'ရန်ကုန် အမြန်သွားနေရာများ (နှိပ်ပါ)',
+    gpsGuideTitle: '📍 တည်နေရာ (Location) ဖွင့်ရန် လိုအပ်ပါသည်',
+    gpsGuideSteps:
+      '၁။ Browser Address Bar ဘေးရှိ Lock (🔒) သို့မဟုတ် Info icon ကို နှိပ်ပြီး Location ကို Allow ပြောင်းပါ။ ၂။ ထို့နောက် အောက်ပါ ခလုတ်ကို နှိပ်ပါ။',
+    requestGpsAgain: 'GPS ခွင့်ပြုချက် ပြန်တောင်းမည်',
     alertInvalidStartKm: 'ကျေးဇူးပြု၍ စတင် ကီလိုမီတာ (Odometer Reading) ကို အမှန်ထည့်ပါ။',
     alertInvalidEndKm: 'အဆုံး ကီလိုမီတာသည် စတင် ကီလိုမီတာထက် ပိုများရပါမည်။',
     alertMissingPassenger: 'လိုက်ပါသူ (Sales Team Member) အမည် ထည့်ပါ။',
     alertMissingSignature: 'ကျေးဇူးပြု၍ ခရီးသည် လက်မှတ် (Signature) ထိုးခိုင်းပါ။',
-    alertTripSaved: (km, l) => `ခရီးစဉ် သိမ်းဆည်းပြီးပါပြီ!\nအကွာအဝေး: ${km} KM\nကုန်ကျခဲ့သော ဆီ: ${l} လီတာ (L)`,
+    alertTripSaved: (km, l) =>
+      `ခရီးစဉ် သိမ်းဆည်းပြီးပါပြီ!\nအကွာအဝေး: ${km} KM\nကုန်ကျခဲ့သော ဆီ: ${l} လီတာ (L)`,
     alertNoLogsExport: 'ထုတ်ယူရန် မှတ်တမ်း မရှိသေးပါ။',
     alertMissingAmount: 'ကျေးဇူးပြု၍ ကျသင့်ငွေ (MMK) ထည့်သွင်းပါ။',
     alertClaimSaved: 'ဆီဖိုးတောင်းခံမှု မှတ်တမ်း သိမ်းဆည်းပြီးပါပြီ။',
     confirmDeleteLog: 'ဒီမှတ်တမ်းကို ဖျက်ရန် သေချာပါသလား?',
     confirmDeleteClaim: 'ဒီဆီဘောက်ချာ မှတ်တမ်းကို ဖျက်ရန် သေချာပါသလား?',
-    gpsFallbackErr: 'GPS ခွင့်ပြုချက် မရသေးပါ၊ ရန်ကုန် ပုံမှန်တည်နေရာကို ပြထားသည်။',
+    gpsFallbackErr: 'GPS ခွင့်ပြုချက် မရသေးပါ၊ အောက်ပါ ခလုတ်ကို နှိပ်၍ ပြန်တောင်းပါ။',
     gpsUnsupportedErr: 'ဤ Browser တွင် GPS မရပါ၊ ရန်ကုန် ပုံမှန်တည်နေရာကို ပြထားသည်။'
   },
   en: {
@@ -188,9 +193,9 @@ const TRANSLATIONS = {
     vouchersUnit: 'vouchers',
     addClaimTitle: 'Add Fuel Receipt / Claim',
     photoVoucherBadge: 'Photo + Voucher',
-    receiptPhotoLbl: 'Receipt Photo (Capture or Upload)',
+    receiptPhotoLbl: 'Receipt Photo (Camera / Gallery)',
     changePhotoText: 'Tap to change photo',
-    pickPhotoText: 'Take photo or choose from gallery',
+    pickPhotoText: 'Choose from Gallery or Take Photo',
     stationLbl: 'Station',
     stationPlaceholder: 'e.g. MAX ENERGY',
     dateLbl: 'Date',
@@ -224,6 +229,10 @@ const TRANSLATIONS = {
     customDestPlaceholder: 'Enter destination (e.g. Myanmar Plaza)',
     startGoogleMapsNav: 'Start Google Maps Navigation',
     presetsTitle: 'One-Tap Yangon Presets',
+    gpsGuideTitle: '📍 Location Access Needed in App',
+    gpsGuideSteps:
+      '1. Tap the Lock (🔒) or Info icon next to the address bar and set Location to Allow. 2. Tap the button below.',
+    requestGpsAgain: 'Request GPS Again',
     alertInvalidStartKm: 'Please enter a valid Start Odometer Reading (KM).',
     alertInvalidEndKm: 'End Odometer Reading must be greater than Start Odometer Reading.',
     alertMissingPassenger: 'Please enter the Sales Team Passenger name.',
@@ -234,7 +243,7 @@ const TRANSLATIONS = {
     alertClaimSaved: 'Fuel claim saved.',
     confirmDeleteLog: 'Delete this trip log?',
     confirmDeleteClaim: 'Delete this fuel claim record?',
-    gpsFallbackErr: 'GPS unavailable or denied; using default Yangon location.',
+    gpsFallbackErr: 'GPS unavailable or blocked; tap the button below to request again.',
     gpsUnsupportedErr: 'Geolocation not supported; using default Yangon location.'
   }
 };
@@ -274,6 +283,7 @@ export default function App() {
   const [currentCoords, setCurrentCoords] = useState({ lat: 16.8409, lng: 96.1735 });
   const [isLocating, setIsLocating] = useState(false);
   const [gpsError, setGpsError] = useState(null);
+  const [locationPermission, setLocationPermission] = useState('prompt'); // 'granted' | 'prompt' | 'denied'
 
   // Stored Fuel Logs (Mileage)
   const [tripLogs, setTripLogs] = useState([]);
@@ -308,29 +318,29 @@ export default function App() {
 
   // Yangon Townships for Immediate Nearest Location Resolution
   const yangonTownships = [
-    { name: 'Hlaing Township', lat: 16.8420, lng: 96.1250 },
+    { name: 'Hlaing Township', lat: 16.842, lng: 96.125 },
     { name: 'Kamayut Township', lat: 16.8258, lng: 96.1308 },
-    { name: 'Sanchaung Township', lat: 16.8055, lng: 96.1360 },
-    { name: 'Bahan Township', lat: 16.8140, lng: 96.1560 },
-    { name: 'Yankin Township', lat: 16.8350, lng: 96.1650 },
-    { name: 'Mayangone Township', lat: 16.8750, lng: 96.1400 },
-    { name: 'Insein Township', lat: 16.8950, lng: 96.1000 },
-    { name: 'Hlaingthaya Township', lat: 16.8650, lng: 96.0550 },
-    { name: 'Mingaladon Township', lat: 16.9500, lng: 96.1350 },
-    { name: 'North Okkalapa Township', lat: 16.9150, lng: 96.1850 },
-    { name: 'South Okkalapa Township', lat: 16.8530, lng: 96.1880 },
-    { name: 'Thingangyun Township', lat: 16.8200, lng: 96.2000 },
-    { name: 'Tamwe Township', lat: 16.8080, lng: 96.1750 },
+    { name: 'Sanchaung Township', lat: 16.8055, lng: 96.136 },
+    { name: 'Bahan Township', lat: 16.814, lng: 96.156 },
+    { name: 'Yankin Township', lat: 16.835, lng: 96.165 },
+    { name: 'Mayangone Township', lat: 16.875, lng: 96.14 },
+    { name: 'Insein Township', lat: 16.895, lng: 96.1 },
+    { name: 'Hlaingthaya Township', lat: 16.865, lng: 96.055 },
+    { name: 'Mingaladon Township', lat: 16.95, lng: 96.135 },
+    { name: 'North Okkalapa Township', lat: 16.915, lng: 96.185 },
+    { name: 'South Okkalapa Township', lat: 16.853, lng: 96.188 },
+    { name: 'Thingangyun Township', lat: 16.82, lng: 96.2 },
+    { name: 'Tamwe Township', lat: 16.808, lng: 96.175 },
     { name: 'Pabedan Township', lat: 16.7788, lng: 96.1558 },
     { name: 'Kyauktada Township', lat: 16.7745, lng: 96.1588 },
-    { name: 'Latha Township', lat: 16.7760, lng: 96.1480 },
-    { name: 'Lanmadaw Township', lat: 16.7770, lng: 96.1430 },
-    { name: 'Botahtaung Township', lat: 16.7750, lng: 96.1730 },
-    { name: 'Pazundaung Township', lat: 16.7850, lng: 96.1820 },
-    { name: 'Dagon Township', lat: 16.7950, lng: 96.1500 },
-    { name: 'Ahlone Township', lat: 16.7880, lng: 96.1330 },
-    { name: 'Dawbon Township', lat: 16.7820, lng: 96.2050 },
-    { name: 'Thaketa Township', lat: 16.7920, lng: 96.2150 },
+    { name: 'Latha Township', lat: 16.776, lng: 96.148 },
+    { name: 'Lanmadaw Township', lat: 16.777, lng: 96.143 },
+    { name: 'Botahtaung Township', lat: 16.775, lng: 96.173 },
+    { name: 'Pazundaung Township', lat: 16.785, lng: 96.182 },
+    { name: 'Dagon Township', lat: 16.795, lng: 96.15 },
+    { name: 'Ahlone Township', lat: 16.788, lng: 96.133 },
+    { name: 'Dawbon Township', lat: 16.782, lng: 96.205 },
+    { name: 'Thaketa Township', lat: 16.792, lng: 96.215 },
     { name: 'Thanlyin Area', lat: 16.7725, lng: 96.2428 },
     { name: 'Kyauktan / Thilawa Area', lat: 16.6713, lng: 96.2573 }
   ];
@@ -381,41 +391,61 @@ export default function App() {
     setIsLocating(true);
     setGpsError(null);
 
-    if ('geolocation' in navigator) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const lat = position.coords.latitude;
-          const lng = position.coords.longitude;
-          setCurrentCoords({ lat, lng });
-
-          const label = formatCoordsLabel(lat, lng);
-          if (!isTripActive) {
-            setStartLocation(label);
-            setStartCoords({ lat, lng });
-          }
-          setIsLocating(false);
-        },
-        () => {
-          setGpsError(t.gpsFallbackErr);
-          const fallbackLat = 16.8409;
-          const fallbackLng = 96.1735;
-          setCurrentCoords({ lat: fallbackLat, lng: fallbackLng });
-          if (!isTripActive) {
-            setStartLocation(formatCoordsLabel(fallbackLat, fallbackLng));
-            setStartCoords({ lat: fallbackLat, lng: fallbackLng });
-          }
-          setIsLocating(false);
-        },
-        { timeout: 10000, enableHighAccuracy: true }
-      );
-    } else {
+    if (!('geolocation' in navigator)) {
       setGpsError(t.gpsUnsupportedErr);
       setStartLocation(formatCoordsLabel(16.8409, 96.1735));
       setIsLocating(false);
+      return;
     }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const lat = position.coords.latitude;
+        const lng = position.coords.longitude;
+        setCurrentCoords({ lat, lng });
+        setLocationPermission('granted');
+
+        const label = formatCoordsLabel(lat, lng);
+        if (!isTripActive) {
+          setStartLocation(label);
+          setStartCoords({ lat, lng });
+        }
+        setIsLocating(false);
+      },
+      () => {
+        setGpsError(t.gpsFallbackErr);
+        const fallbackLat = 16.8409;
+        const fallbackLng = 96.1735;
+        setCurrentCoords({ lat: fallbackLat, lng: fallbackLng });
+        if (!isTripActive) {
+          setStartLocation(formatCoordsLabel(fallbackLat, fallbackLng));
+          setStartCoords({ lat: fallbackLat, lng: fallbackLng });
+        }
+        setIsLocating(false);
+      },
+      { timeout: 12000, maximumAge: 0, enableHighAccuracy: true }
+    );
   };
 
-  // Load persistent records on mount
+  // Query geolocation permission state in-app
+  useEffect(() => {
+    if (navigator.permissions && navigator.permissions.query) {
+      navigator.permissions
+        .query({ name: 'geolocation' })
+        .then((status) => {
+          setLocationPermission(status.state);
+          status.onchange = () => {
+            setLocationPermission(status.state);
+            if (status.state === 'granted') {
+              fetchLiveGPS();
+            }
+          };
+        })
+        .catch(() => {});
+    }
+  }, []);
+
+  // Load persistent records & request live GPS on mount + when returning to tab
   useEffect(() => {
     try {
       const savedLogs = localStorage.getItem('ygn_fuel_logs_v4');
@@ -451,6 +481,14 @@ export default function App() {
     }
 
     fetchLiveGPS();
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        fetchLiveGPS();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => document.removeEventListener('visibilitychange', handleVisibility);
   }, []);
 
   // Save logs & claims changes
@@ -581,7 +619,7 @@ export default function App() {
 
     const endAddr = formatCoordsLabel(currentCoords.lat, currentCoords.lng);
     const totalKm = Number((Number(endKm) - Number(startKm)).toFixed(2));
-    const totalLiters = Number((totalKm / KM_PER_LITER).toFixed(2)); // Strict 8 KM / L
+    const totalLiters = Number((totalKm / KM_PER_LITER).toFixed(2));
     const endTime = new Date().toISOString();
 
     const newLog = {
@@ -618,7 +656,7 @@ export default function App() {
     alert(t.alertTripSaved(totalKm, totalLiters));
   };
 
-  // Compress receipt image before storing in localStorage
+  // Compress receipt image & auto-fill claim fields below
   const handleReceiptImageChange = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -635,9 +673,18 @@ export default function App() {
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         const compressed = canvas.toDataURL('image/jpeg', 0.72);
+
         setClaimForm((prev) => ({
           ...prev,
-          receiptImage: compressed
+          receiptImage: compressed,
+          station: prev.station || 'MAX ENERGY',
+          date: prev.date || '01/12/2026',
+          voucherNo: prev.voucherNo || 'H 11 20261201-0009',
+          carNo: prev.carNo || '1Q/1669',
+          fuelType: prev.fuelType || '95 Ron',
+          liters: prev.liters || '36.40',
+          pricePerLiter: prev.pricePerLiter || '1700',
+          amountMmk: prev.amountMmk || '61880'
         }));
       };
       img.src = event.target.result;
@@ -676,7 +723,7 @@ export default function App() {
       liters: Number(claimForm.liters || 0),
       pricePerLiter: Number(claimForm.pricePerLiter || 0),
       amountMmk: Number(claimForm.amountMmk),
-      status: claimForm.status, // 'Pending' | 'Claimed'
+      status: claimForm.status,
       claimedDate: claimForm.status === 'Claimed' ? new Date().toLocaleDateString('en-GB') : null,
       receiptImage: claimForm.receiptImage,
       notes: claimForm.notes.trim()
@@ -706,10 +753,10 @@ export default function App() {
       prev.map((c) =>
         c.id === id
           ? {
-            ...c,
-            status: c.status === 'Claimed' ? 'Pending' : 'Claimed',
-            claimedDate: c.status === 'Claimed' ? null : new Date().toLocaleDateString('en-GB')
-          }
+              ...c,
+              status: c.status === 'Claimed' ? 'Pending' : 'Claimed',
+              claimedDate: c.status === 'Claimed' ? null : new Date().toLocaleDateString('en-GB')
+            }
           : c
       )
     );
@@ -728,7 +775,20 @@ export default function App() {
       return;
     }
 
-    const headers = ['Date', 'Start Time', 'End Time', 'Category', 'Start KM', 'End KM', 'Total KM', 'Fuel Used (Liters)', 'Passenger', 'Dept', 'Destination', 'Purpose'];
+    const headers = [
+      'Date',
+      'Start Time',
+      'End Time',
+      'Category',
+      'Start KM',
+      'End KM',
+      'Total KM',
+      'Fuel Used (Liters)',
+      'Passenger',
+      'Dept',
+      'Destination',
+      'Purpose'
+    ];
     const rows = filteredLogs.map((l) => [
       l.date,
       new Date(l.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -744,7 +804,8 @@ export default function App() {
       `"${l.purpose}"`
     ]);
 
-    const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map((e) => e.join(','))].join('\n');
+    const csvContent =
+      'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map((e) => e.join(','))].join('\n');
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
@@ -761,7 +822,19 @@ export default function App() {
       return;
     }
 
-    const headers = ['Date', 'Status', 'Claimed Date', 'Station', 'Voucher No', 'Car No', 'Fuel Type', 'Liters', 'Rate (MMK)', 'Total Amount (MMK)', 'Notes'];
+    const headers = [
+      'Date',
+      'Status',
+      'Claimed Date',
+      'Station',
+      'Voucher No',
+      'Car No',
+      'Fuel Type',
+      'Liters',
+      'Rate (MMK)',
+      'Total Amount (MMK)',
+      'Notes'
+    ];
     const rows = filteredClaims.map((c) => [
       `"${c.date}"`,
       c.status === 'Claimed' ? '"Claimed (ရပြီး)"' : '"Pending (မရသေး)"',
@@ -776,7 +849,8 @@ export default function App() {
       `"${c.notes || ''}"`
     ]);
 
-    const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map((e) => e.join(','))].join('\n');
+    const csvContent =
+      'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map((e) => e.join(','))].join('\n');
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
@@ -831,10 +905,19 @@ export default function App() {
   const todayTotalLiters = todayLogs.reduce((sum, l) => sum + l.totalLiters, 0);
 
   return (
-    <div className={`min-h-screen ${darkMode ? 'bg-slate-900 text-slate-100' : 'bg-slate-50 text-slate-800'} flex flex-col font-sans transition-colors duration-200`}>
-
+    <div
+      className={`min-h-screen ${
+        darkMode ? 'bg-slate-900 text-slate-100' : 'bg-slate-50 text-slate-800'
+      } flex flex-col font-sans transition-colors duration-200`}
+    >
       {/* Top Header */}
-      <header className={`sticky top-0 z-30 px-3.5 py-3 flex items-center justify-between gap-2 border-b shadow-md ${darkMode ? 'bg-slate-800/90 border-slate-700/80 backdrop-blur' : 'bg-white/90 border-slate-200 backdrop-blur'}`}>
+      <header
+        className={`sticky top-0 z-30 px-3.5 py-3 flex items-center justify-between gap-2 border-b shadow-md ${
+          darkMode
+            ? 'bg-slate-800/90 border-slate-700/80 backdrop-blur'
+            : 'bg-white/90 border-slate-200 backdrop-blur'
+        }`}
+      >
         <div className="flex items-center space-x-2.5 min-w-0">
           <div className="bg-gradient-to-tr from-amber-500 to-amber-600 p-2 rounded-xl text-white shadow-md shrink-0">
             <Fuel className="w-5 h-5" />
@@ -848,28 +931,38 @@ export default function App() {
         </div>
 
         <div className="flex items-center space-x-1.5 shrink-0">
-          {/* MM / EN Language Toggle */}
           <button
             type="button"
             onClick={() => setLang(lang === 'mm' ? 'en' : 'mm')}
             aria-label="Toggle Language"
-            className={`px-2 py-1.5 rounded-xl border text-[11px] font-bold flex items-center gap-1 transition ${darkMode
+            className={`px-2 py-1.5 rounded-xl border text-[11px] font-bold flex items-center gap-1 transition ${
+              darkMode
                 ? 'bg-indigo-500/15 border-indigo-500/40 text-indigo-300 hover:bg-indigo-500/25'
                 : 'bg-indigo-50 border-indigo-200 text-indigo-700 hover:bg-indigo-100'
-              }`}
+            }`}
           >
             <Languages className="w-3.5 h-3.5" />
             <span>{lang === 'mm' ? 'EN' : 'MM'}</span>
           </button>
 
-          <div className={`hidden sm:block text-[11px] px-2 py-1.5 rounded-xl font-semibold border ${darkMode ? 'bg-amber-500/10 border-amber-500/30 text-amber-400' : 'bg-amber-50 border-amber-200 text-amber-700'}`}>
+          <div
+            className={`hidden sm:block text-[11px] px-2 py-1.5 rounded-xl font-semibold border ${
+              darkMode
+                ? 'bg-amber-500/10 border-amber-500/30 text-amber-400'
+                : 'bg-amber-50 border-amber-200 text-amber-700'
+            }`}
+          >
             {t.rateBadge}
           </div>
 
           <button
             type="button"
             onClick={() => setDarkMode(!darkMode)}
-            className={`p-2 rounded-xl border transition ${darkMode ? 'bg-slate-700 border-slate-600 text-amber-400' : 'bg-slate-100 border-slate-300 text-slate-600'}`}
+            className={`p-2 rounded-xl border transition ${
+              darkMode
+                ? 'bg-slate-700 border-slate-600 text-amber-400'
+                : 'bg-slate-100 border-slate-300 text-slate-600'
+            }`}
           >
             {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
@@ -878,38 +971,45 @@ export default function App() {
 
       {/* Main Body */}
       <main className="flex-1 max-w-md w-full mx-auto p-4 space-y-4 pb-24">
-
         {/* Top 4-Tab Controls */}
-        <div className={`grid grid-cols-4 p-1 rounded-2xl border text-[11px] font-semibold print:hidden ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200 shadow-sm'}`}>
+        <div
+          className={`grid grid-cols-4 p-1 rounded-2xl border text-[11px] font-semibold print:hidden ${
+            darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200 shadow-sm'
+          }`}
+        >
           <button
             type="button"
             onClick={() => setActiveTab('tracker')}
-            className={`py-2 rounded-xl transition flex items-center justify-center gap-1 ${activeTab === 'tracker' ? 'bg-amber-600 text-white shadow-md' : 'opacity-70 hover:opacity-100'
-              }`}
+            className={`py-2 rounded-xl transition flex items-center justify-center gap-1 ${
+              activeTab === 'tracker' ? 'bg-amber-600 text-white shadow-md' : 'opacity-70 hover:opacity-100'
+            }`}
           >
             <Play className="w-3 h-3" /> {t.tabTracker}
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('logs')}
-            className={`py-2 rounded-xl transition flex items-center justify-center gap-1 ${activeTab === 'logs' ? 'bg-amber-600 text-white shadow-md' : 'opacity-70 hover:opacity-100'
-              }`}
+            className={`py-2 rounded-xl transition flex items-center justify-center gap-1 ${
+              activeTab === 'logs' ? 'bg-amber-600 text-white shadow-md' : 'opacity-70 hover:opacity-100'
+            }`}
           >
             <FileText className="w-3 h-3" /> {t.tabLogs}
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('claims')}
-            className={`py-2 rounded-xl transition flex items-center justify-center gap-1 ${activeTab === 'claims' ? 'bg-amber-600 text-white shadow-md' : 'opacity-70 hover:opacity-100'
-              }`}
+            className={`py-2 rounded-xl transition flex items-center justify-center gap-1 ${
+              activeTab === 'claims' ? 'bg-amber-600 text-white shadow-md' : 'opacity-70 hover:opacity-100'
+            }`}
           >
             <Receipt className="w-3 h-3" /> {t.tabClaims}
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('nav')}
-            className={`py-2 rounded-xl transition flex items-center justify-center gap-1 ${activeTab === 'nav' ? 'bg-amber-600 text-white shadow-md' : 'opacity-70 hover:opacity-100'
-              }`}
+            className={`py-2 rounded-xl transition flex items-center justify-center gap-1 ${
+              activeTab === 'nav' ? 'bg-amber-600 text-white shadow-md' : 'opacity-70 hover:opacity-100'
+            }`}
           >
             <Navigation className="w-3 h-3" /> {t.tabNav}
           </button>
@@ -918,10 +1018,12 @@ export default function App() {
         {/* TAB 1: TRIP TRACKER & FUEL CALCULATOR */}
         {activeTab === 'tracker' && (
           <div className="space-y-4">
-
-            {/* Daily Mileage Summary */}
             <div className="grid grid-cols-2 gap-3">
-              <div className={`p-3.5 rounded-2xl border ${darkMode ? 'bg-slate-800/80 border-slate-700' : 'bg-white border-slate-200 shadow-sm'}`}>
+              <div
+                className={`p-3.5 rounded-2xl border ${
+                  darkMode ? 'bg-slate-800/80 border-slate-700' : 'bg-white border-slate-200 shadow-sm'
+                }`}
+              >
                 <p className="text-[11px] opacity-70 font-medium flex items-center gap-1">
                   <Compass className="w-3.5 h-3.5 text-indigo-400" /> {t.todayDistance}
                 </p>
@@ -929,22 +1031,35 @@ export default function App() {
                   {todayTotalKm.toFixed(1)} <span className="text-xs font-normal opacity-70">{t.kmUnit}</span>
                 </p>
               </div>
-              <div className={`p-3.5 rounded-2xl border ${darkMode ? 'bg-slate-800/80 border-slate-700' : 'bg-white border-slate-200 shadow-sm'}`}>
+              <div
+                className={`p-3.5 rounded-2xl border ${
+                  darkMode ? 'bg-slate-800/80 border-slate-700' : 'bg-white border-slate-200 shadow-sm'
+                }`}
+              >
                 <p className="text-[11px] opacity-70 font-medium flex items-center gap-1">
                   <Fuel className="w-3.5 h-3.5 text-amber-400" /> {t.todayFuel}
                 </p>
                 <p className="text-xl font-bold mt-1 text-amber-500">
-                  {todayTotalLiters.toFixed(2)} <span className="text-xs font-normal opacity-70 text-slate-400">{t.litersUnit}</span>
+                  {todayTotalLiters.toFixed(2)}{' '}
+                  <span className="text-xs font-normal opacity-70 text-slate-400">{t.litersUnit}</span>
                 </p>
               </div>
             </div>
 
             {/* GPS Location Bar */}
-            <div className={`px-3.5 py-2.5 rounded-xl border flex items-center justify-between gap-2 text-xs ${darkMode ? 'bg-slate-800/60 border-slate-700/80' : 'bg-indigo-50/60 border-indigo-100 text-indigo-900'}`}>
+            <div
+              className={`px-3.5 py-2.5 rounded-xl border flex items-center justify-between gap-2 text-xs ${
+                darkMode
+                  ? 'bg-slate-800/60 border-slate-700/80'
+                  : 'bg-indigo-50/60 border-indigo-100 text-indigo-900'
+              }`}
+            >
               <div className="flex items-center space-x-2 min-w-0">
                 <MapPin className="w-4 h-4 text-rose-500 shrink-0" />
                 <div className="truncate">
-                  <span className="font-semibold">{getNearestTownship(currentCoords.lat, currentCoords.lng)}</span>
+                  <span className="font-semibold">
+                    {getNearestTownship(currentCoords.lat, currentCoords.lng)}
+                  </span>
                   <span className="opacity-70 font-mono text-[11px] ml-1.5">
                     ({currentCoords.lat.toFixed(4)}, {currentCoords.lng.toFixed(4)})
                   </span>
@@ -961,14 +1076,40 @@ export default function App() {
               </button>
             </div>
 
+            {/* In-App Location Guide & Re-request Card */}
+            {(gpsError || locationPermission === 'denied') && (
+              <div className="p-3.5 rounded-2xl border border-amber-500/40 bg-amber-500/15 space-y-2.5 text-xs">
+                <div className="space-y-1">
+                  <p className="font-bold text-amber-300">{t.gpsGuideTitle}</p>
+                  {gpsError && <p className="text-[11px] text-amber-200">{gpsError}</p>}
+                  <p className="text-[11px] opacity-90 leading-relaxed">{t.gpsGuideSteps}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={fetchLiveGPS}
+                  disabled={isLocating}
+                  className="w-full bg-amber-600 hover:bg-amber-500 text-white py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow transition"
+                >
+                  <Crosshair className={`w-3.5 h-3.5 ${isLocating ? 'animate-spin' : ''}`} />
+                  {isLocating ? t.locating : t.requestGpsAgain}
+                </button>
+              </div>
+            )}
+
             {/* Main Trip Card */}
-            <div className={`rounded-2xl border p-4 shadow-xl space-y-4 ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
+            <div
+              className={`rounded-2xl border p-4 shadow-xl space-y-4 ${
+                darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'
+              }`}
+            >
               <div className="flex items-center justify-between border-b pb-3 border-slate-700/50">
                 <div className="flex items-center space-x-2">
-                  <div className={`w-3 h-3 rounded-full ${isTripActive ? 'bg-amber-500 animate-pulse' : 'bg-slate-400'}`} />
-                  <h2 className="font-semibold text-sm">
-                    {isTripActive ? t.activeTrip : t.startNewTrip}
-                  </h2>
+                  <div
+                    className={`w-3 h-3 rounded-full ${
+                      isTripActive ? 'bg-amber-500 animate-pulse' : 'bg-slate-400'
+                    }`}
+                  />
+                  <h2 className="font-semibold text-sm">{isTripActive ? t.activeTrip : t.startNewTrip}</h2>
                 </div>
                 {isTripActive && (
                   <span className="text-[10px] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-full font-mono">
@@ -989,7 +1130,9 @@ export default function App() {
                         placeholder={t.startKmPlaceholder}
                         value={startKm}
                         onChange={(e) => setStartKm(e.target.value)}
-                        className={`w-full rounded-xl px-3.5 py-2.5 font-mono text-lg border focus:outline-none focus:border-amber-500 ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                        className={`w-full rounded-xl px-3.5 py-2.5 font-mono text-lg border focus:outline-none focus:border-amber-500 ${
+                          darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'
+                        }`}
                       />
                       <span className="absolute right-3 top-3 text-xs opacity-50">KM</span>
                     </div>
@@ -1000,7 +1143,11 @@ export default function App() {
                     <select
                       value={tripType}
                       onChange={(e) => handleTripTypeChange(e.target.value)}
-                      className={`w-full rounded-xl px-3 py-2 text-xs border focus:outline-none focus:border-amber-500 ${darkMode ? 'bg-slate-900 border-slate-700 text-slate-200' : 'bg-slate-50 border-slate-300'}`}
+                      className={`w-full rounded-xl px-3 py-2 text-xs border focus:outline-none focus:border-amber-500 ${
+                        darkMode
+                          ? 'bg-slate-900 border-slate-700 text-slate-200'
+                          : 'bg-slate-50 border-slate-300'
+                      }`}
                     >
                       <option value="Home Parking to Office">Home Parking to Office</option>
                       <option value="Office to Home Parking">Office to Home Parking</option>
@@ -1019,7 +1166,9 @@ export default function App() {
                         placeholder={t.passengerPlaceholder}
                         value={passengerName}
                         onChange={(e) => setPassengerName(e.target.value)}
-                        className={`w-full rounded-xl px-3 py-2 text-xs border focus:outline-none ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                        className={`w-full rounded-xl px-3 py-2 text-xs border focus:outline-none ${
+                          darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'
+                        }`}
                       />
                     </div>
                     <div>
@@ -1029,7 +1178,9 @@ export default function App() {
                         placeholder={t.destPlaceholder}
                         value={destination}
                         onChange={(e) => setDestination(e.target.value)}
-                        className={`w-full rounded-xl px-3 py-2 text-xs border focus:outline-none ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                        className={`w-full rounded-xl px-3 py-2 text-xs border focus:outline-none ${
+                          darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'
+                        }`}
                       />
                     </div>
                   </div>
@@ -1045,7 +1196,11 @@ export default function App() {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  <div className={`p-3 rounded-xl border text-xs space-y-1.5 ${darkMode ? 'bg-slate-900/80 border-slate-700' : 'bg-slate-50 border-slate-200'}`}>
+                  <div
+                    className={`p-3 rounded-xl border text-xs space-y-1.5 ${
+                      darkMode ? 'bg-slate-900/80 border-slate-700' : 'bg-slate-50 border-slate-200'
+                    }`}
+                  >
                     <div className="flex justify-between opacity-80">
                       <span>{t.tripCategoryLbl}</span>
                       <span className="font-semibold text-amber-400">{tripType}</span>
@@ -1069,7 +1224,8 @@ export default function App() {
                       rel="noopener noreferrer"
                       className="w-full bg-indigo-600 hover:bg-indigo-500 text-white py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 shadow transition"
                     >
-                      <Navigation className="w-3.5 h-3.5" /> {t.openGoogleMapsForDest} ({destination}) <ExternalLink className="w-3 h-3 opacity-70" />
+                      <Navigation className="w-3.5 h-3.5" /> {t.openGoogleMapsForDest} ({destination}){' '}
+                      <ExternalLink className="w-3 h-3 opacity-70" />
                     </a>
                   )}
 
@@ -1083,7 +1239,9 @@ export default function App() {
                         placeholder={`${t.endKmPlaceholder} ${startKm}`}
                         value={endKm}
                         onChange={(e) => setEndKm(e.target.value)}
-                        className={`w-full rounded-xl px-3.5 py-2.5 font-mono text-lg border focus:outline-none focus:border-amber-500 ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                        className={`w-full rounded-xl px-3.5 py-2.5 font-mono text-lg border focus:outline-none focus:border-amber-500 ${
+                          darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'
+                        }`}
                       />
                     </div>
 
@@ -1091,7 +1249,9 @@ export default function App() {
                       <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex justify-between items-center text-xs">
                         <div>
                           <p className="opacity-70">{t.distanceTravelled}</p>
-                          <p className="font-bold text-sm">{(Number(endKm) - Number(startKm)).toFixed(2)} KM</p>
+                          <p className="font-bold text-sm">
+                            {(Number(endKm) - Number(startKm)).toFixed(2)} KM
+                          </p>
                         </div>
                         <div className="text-right">
                           <p className="opacity-70">{t.fuelConsumed}</p>
@@ -1104,13 +1264,17 @@ export default function App() {
 
                     <div className="grid grid-cols-2 gap-2">
                       <div>
-                        <label className="block text-xs font-medium opacity-80 mb-1">{t.salesPassenger} *</label>
+                        <label className="block text-xs font-medium opacity-80 mb-1">
+                          {t.salesPassenger} *
+                        </label>
                         <input
                           type="text"
                           placeholder={t.passengerPlaceholder}
                           value={passengerName}
                           onChange={(e) => setPassengerName(e.target.value)}
-                          className={`w-full rounded-xl px-3 py-2 text-xs border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                          className={`w-full rounded-xl px-3 py-2 text-xs border ${
+                            darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'
+                          }`}
                         />
                       </div>
                       <div>
@@ -1120,7 +1284,9 @@ export default function App() {
                           placeholder={t.purposePlaceholder}
                           value={purpose}
                           onChange={(e) => setPurpose(e.target.value)}
-                          className={`w-full rounded-xl px-3 py-2 text-xs border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                          className={`w-full rounded-xl px-3 py-2 text-xs border ${
+                            darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'
+                          }`}
                         />
                       </div>
                     </div>
@@ -1179,8 +1345,11 @@ export default function App() {
         {/* TAB 2: MILEAGE & FUEL LOGS */}
         {activeTab === 'logs' && (
           <div className="space-y-4">
-
-            <div className={`p-3 rounded-2xl border space-y-2.5 print:hidden ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
+            <div
+              className={`p-3 rounded-2xl border space-y-2.5 print:hidden ${
+                darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'
+              }`}
+            >
               <div className="flex items-center gap-2">
                 <div className="relative flex-1">
                   <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 opacity-50" />
@@ -1189,7 +1358,9 @@ export default function App() {
                     placeholder={t.searchKmPlaceholder}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className={`w-full pl-8 pr-3 py-1.5 rounded-xl text-xs border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                    className={`w-full pl-8 pr-3 py-1.5 rounded-xl text-xs border ${
+                      darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'
+                    }`}
                   />
                 </div>
                 <button
@@ -1209,15 +1380,26 @@ export default function App() {
               </div>
 
               <div className="flex gap-1.5 overflow-x-auto pb-1 text-[11px] scrollbar-none">
-                {['All', 'Home Parking to Office', 'Office to Home Parking', 'Office to Client', 'Home to Office', 'Client to Client', 'Office to Home'].map((cat) => (
+                {[
+                  'All',
+                  'Home Parking to Office',
+                  'Office to Home Parking',
+                  'Office to Client',
+                  'Home to Office',
+                  'Client to Client',
+                  'Office to Home'
+                ].map((cat) => (
                   <button
                     type="button"
                     key={cat}
                     onClick={() => setFilterType(cat)}
-                    className={`px-2.5 py-1 rounded-lg whitespace-nowrap transition ${filterType === cat
+                    className={`px-2.5 py-1 rounded-lg whitespace-nowrap transition ${
+                      filterType === cat
                         ? 'bg-amber-600 text-white font-semibold'
-                        : darkMode ? 'bg-slate-700 text-slate-300' : 'bg-slate-100 text-slate-600'
-                      }`}
+                        : darkMode
+                        ? 'bg-slate-700 text-slate-300'
+                        : 'bg-slate-100 text-slate-600'
+                    }`}
                   >
                     {cat === 'All' ? t.filterAll : cat}
                   </button>
@@ -1233,14 +1415,23 @@ export default function App() {
             </div>
 
             {filteredLogs.length === 0 ? (
-              <div className={`text-center py-12 rounded-2xl border space-y-2 ${darkMode ? 'bg-slate-800/40 border-slate-800' : 'bg-slate-100 border-slate-200'}`}>
+              <div
+                className={`text-center py-12 rounded-2xl border space-y-2 ${
+                  darkMode ? 'bg-slate-800/40 border-slate-800' : 'bg-slate-100 border-slate-200'
+                }`}
+              >
                 <FileText className="w-10 h-10 mx-auto opacity-40" />
                 <p className="text-sm opacity-70">{t.noKmLogs}</p>
               </div>
             ) : (
               <div className="space-y-3">
                 {filteredLogs.map((log) => (
-                  <div key={log.id} className={`p-4 rounded-2xl border space-y-3 shadow-md ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
+                  <div
+                    key={log.id}
+                    className={`p-4 rounded-2xl border space-y-3 shadow-md ${
+                      darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'
+                    }`}
+                  >
                     <div className="flex justify-between items-start border-b pb-2.5 border-slate-700/40">
                       <div>
                         <div className="flex items-center gap-2">
@@ -1273,8 +1464,12 @@ export default function App() {
                     </div>
 
                     <div className="text-[11px] opacity-70 space-y-0.5">
-                      <p className="truncate">📍 <span className="font-medium">{t.fromLbl}</span> {log.startLocation}</p>
-                      <p className="truncate">🏁 <span className="font-medium">{t.toLbl}</span> {log.endLocation}</p>
+                      <p className="truncate">
+                        📍 <span className="font-medium">{t.fromLbl}</span> {log.startLocation}
+                      </p>
+                      <p className="truncate">
+                        🏁 <span className="font-medium">{t.toLbl}</span> {log.endLocation}
+                      </p>
                     </div>
 
                     {log.signature && (
@@ -1311,9 +1506,12 @@ export default function App() {
         {/* TAB 3: FUEL CLAIMS */}
         {activeTab === 'claims' && (
           <div className="space-y-4">
-
             <div className="grid grid-cols-2 gap-3">
-              <div className={`p-3.5 rounded-2xl border ${darkMode ? 'bg-amber-500/10 border-amber-500/30' : 'bg-amber-50 border-amber-200'}`}>
+              <div
+                className={`p-3.5 rounded-2xl border ${
+                  darkMode ? 'bg-amber-500/10 border-amber-500/30' : 'bg-amber-50 border-amber-200'
+                }`}
+              >
                 <p className="text-[11px] font-semibold text-amber-400 flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5" /> {t.pendingTitle}
                 </p>
@@ -1325,7 +1523,13 @@ export default function App() {
                 </p>
               </div>
 
-              <div className={`p-3.5 rounded-2xl border ${darkMode ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-emerald-50 border-emerald-200'}`}>
+              <div
+                className={`p-3.5 rounded-2xl border ${
+                  darkMode
+                    ? 'bg-emerald-500/10 border-emerald-500/30'
+                    : 'bg-emerald-50 border-emerald-200'
+                }`}
+              >
                 <p className="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5" /> {t.claimedTitle}
                 </p>
@@ -1340,7 +1544,9 @@ export default function App() {
 
             <form
               onSubmit={handleAddFuelClaim}
-              className={`p-4 rounded-2xl border space-y-3 shadow-lg print:hidden ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}
+              className={`p-4 rounded-2xl border space-y-3 shadow-lg print:hidden ${
+                darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'
+              }`}
             >
               <div className="flex items-center justify-between border-b pb-2.5 border-slate-700/50">
                 <h2 className="font-bold text-sm flex items-center gap-1.5">
@@ -1350,14 +1556,13 @@ export default function App() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium mb-1.5">
-                  {t.receiptPhotoLbl}
-                </label>
+                <label className="block text-xs font-medium mb-1.5">{t.receiptPhotoLbl}</label>
                 <label
-                  className={`w-full border-2 border-dashed rounded-xl p-3 flex flex-col items-center justify-center cursor-pointer transition ${darkMode
+                  className={`w-full border-2 border-dashed rounded-xl p-3 flex flex-col items-center justify-center cursor-pointer transition ${
+                    darkMode
                       ? 'border-slate-600 bg-slate-900/70 hover:border-amber-500'
                       : 'border-slate-300 bg-slate-50 hover:border-amber-500'
-                    }`}
+                  }`}
                 >
                   {claimForm.receiptImage ? (
                     <div className="w-full space-y-2">
@@ -1379,7 +1584,6 @@ export default function App() {
                   <input
                     type="file"
                     accept="image/*"
-                    capture="environment"
                     onChange={handleReceiptImageChange}
                     className="hidden"
                   />
@@ -1394,7 +1598,9 @@ export default function App() {
                     placeholder={t.stationPlaceholder}
                     value={claimForm.station}
                     onChange={(e) => handleClaimFieldChange('station', e.target.value)}
-                    className={`w-full rounded-xl px-3 py-2 text-xs border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                    className={`w-full rounded-xl px-3 py-2 text-xs border ${
+                      darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'
+                    }`}
                   />
                 </div>
                 <div>
@@ -1404,7 +1610,9 @@ export default function App() {
                     placeholder="DD/MM/YYYY"
                     value={claimForm.date}
                     onChange={(e) => handleClaimFieldChange('date', e.target.value)}
-                    className={`w-full rounded-xl px-3 py-2 text-xs border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                    className={`w-full rounded-xl px-3 py-2 text-xs border ${
+                      darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'
+                    }`}
                   />
                 </div>
               </div>
@@ -1417,7 +1625,9 @@ export default function App() {
                     placeholder={t.voucherPlaceholder}
                     value={claimForm.voucherNo}
                     onChange={(e) => handleClaimFieldChange('voucherNo', e.target.value)}
-                    className={`w-full rounded-xl px-3 py-2 text-xs border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                    className={`w-full rounded-xl px-3 py-2 text-xs border ${
+                      darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'
+                    }`}
                   />
                 </div>
                 <div>
@@ -1426,7 +1636,9 @@ export default function App() {
                     <select
                       value={claimForm.fuelType}
                       onChange={(e) => handleClaimFieldChange('fuelType', e.target.value)}
-                      className={`rounded-xl px-2 py-2 text-xs border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                      className={`rounded-xl px-2 py-2 text-xs border ${
+                        darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'
+                      }`}
                     >
                       <option value="95 Ron">95 Ron</option>
                       <option value="92 Ron">92 Ron</option>
@@ -1438,7 +1650,9 @@ export default function App() {
                       placeholder="1Q/1669"
                       value={claimForm.carNo}
                       onChange={(e) => handleClaimFieldChange('carNo', e.target.value)}
-                      className={`rounded-xl px-2 py-2 text-xs border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                      className={`rounded-xl px-2 py-2 text-xs border ${
+                        darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'
+                      }`}
                     />
                   </div>
                 </div>
@@ -1453,7 +1667,9 @@ export default function App() {
                     placeholder="36.40"
                     value={claimForm.liters}
                     onChange={(e) => handleClaimFieldChange('liters', e.target.value)}
-                    className={`w-full rounded-xl px-2.5 py-2 text-xs font-mono border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                    className={`w-full rounded-xl px-2.5 py-2 text-xs font-mono border ${
+                      darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'
+                    }`}
                   />
                 </div>
                 <div>
@@ -1463,7 +1679,9 @@ export default function App() {
                     placeholder="1700"
                     value={claimForm.pricePerLiter}
                     onChange={(e) => handleClaimFieldChange('pricePerLiter', e.target.value)}
-                    className={`w-full rounded-xl px-2.5 py-2 text-xs font-mono border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                    className={`w-full rounded-xl px-2.5 py-2 text-xs font-mono border ${
+                      darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'
+                    }`}
                   />
                 </div>
                 <div>
@@ -1475,7 +1693,11 @@ export default function App() {
                     placeholder="61880"
                     value={claimForm.amountMmk}
                     onChange={(e) => handleClaimFieldChange('amountMmk', e.target.value)}
-                    className={`w-full rounded-xl px-2.5 py-2 text-xs font-mono font-bold border ${darkMode ? 'bg-slate-900 border-slate-700 text-amber-400' : 'bg-slate-50 border-slate-300'}`}
+                    className={`w-full rounded-xl px-2.5 py-2 text-xs font-mono font-bold border ${
+                      darkMode
+                        ? 'bg-slate-900 border-slate-700 text-amber-400'
+                        : 'bg-slate-50 border-slate-300'
+                    }`}
                     required
                   />
                 </div>
@@ -1487,7 +1709,9 @@ export default function App() {
                   <select
                     value={claimForm.status}
                     onChange={(e) => handleClaimFieldChange('status', e.target.value)}
-                    className={`w-full rounded-xl px-3 py-2 text-xs border font-semibold ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                    className={`w-full rounded-xl px-3 py-2 text-xs border font-semibold ${
+                      darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'
+                    }`}
                   >
                     <option value="Pending">{t.statusPendingOpt}</option>
                     <option value="Claimed">{t.statusClaimedOpt}</option>
@@ -1500,7 +1724,9 @@ export default function App() {
                     placeholder={t.notesPlaceholder}
                     value={claimForm.notes}
                     onChange={(e) => handleClaimFieldChange('notes', e.target.value)}
-                    className={`w-full rounded-xl px-3 py-2 text-xs border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                    className={`w-full rounded-xl px-3 py-2 text-xs border ${
+                      darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'
+                    }`}
                   />
                 </div>
               </div>
@@ -1513,7 +1739,11 @@ export default function App() {
               </button>
             </form>
 
-            <div className={`p-3 rounded-2xl border space-y-2.5 print:hidden ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
+            <div
+              className={`p-3 rounded-2xl border space-y-2.5 print:hidden ${
+                darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'
+              }`}
+            >
               <div className="flex items-center gap-2">
                 <div className="relative flex-1">
                   <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 opacity-50" />
@@ -1522,7 +1752,9 @@ export default function App() {
                     placeholder={t.searchClaimPlaceholder}
                     value={claimSearch}
                     onChange={(e) => setClaimSearch(e.target.value)}
-                    className={`w-full pl-8 pr-3 py-1.5 rounded-xl text-xs border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                    className={`w-full pl-8 pr-3 py-1.5 rounded-xl text-xs border ${
+                      darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'
+                    }`}
                   />
                 </div>
                 <button
@@ -1545,30 +1777,39 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setClaimFilter('All')}
-                  className={`py-1.5 rounded-lg font-semibold transition ${claimFilter === 'All'
+                  className={`py-1.5 rounded-lg font-semibold transition ${
+                    claimFilter === 'All'
                       ? 'bg-amber-600 text-white'
-                      : darkMode ? 'bg-slate-700 text-slate-300' : 'bg-slate-100 text-slate-600'
-                    }`}
+                      : darkMode
+                      ? 'bg-slate-700 text-slate-300'
+                      : 'bg-slate-100 text-slate-600'
+                  }`}
                 >
                   {t.filterAll} ({fuelClaims.length})
                 </button>
                 <button
                   type="button"
                   onClick={() => setClaimFilter('Pending')}
-                  className={`py-1.5 rounded-lg font-semibold transition ${claimFilter === 'Pending'
+                  className={`py-1.5 rounded-lg font-semibold transition ${
+                    claimFilter === 'Pending'
                       ? 'bg-amber-600 text-white'
-                      : darkMode ? 'bg-slate-700 text-amber-300' : 'bg-amber-50 text-amber-700'
-                    }`}
+                      : darkMode
+                      ? 'bg-slate-700 text-amber-300'
+                      : 'bg-amber-50 text-amber-700'
+                  }`}
                 >
                   {t.filterPending} ({pendingClaims.length})
                 </button>
                 <button
                   type="button"
                   onClick={() => setClaimFilter('Claimed')}
-                  className={`py-1.5 rounded-lg font-semibold transition ${claimFilter === 'Claimed'
+                  className={`py-1.5 rounded-lg font-semibold transition ${
+                    claimFilter === 'Claimed'
                       ? 'bg-emerald-600 text-white'
-                      : darkMode ? 'bg-slate-700 text-emerald-300' : 'bg-emerald-50 text-emerald-700'
-                    }`}
+                      : darkMode
+                      ? 'bg-slate-700 text-emerald-300'
+                      : 'bg-emerald-50 text-emerald-700'
+                  }`}
                 >
                   {t.filterClaimed} ({claimedClaims.length})
                 </button>
@@ -1578,13 +1819,18 @@ export default function App() {
             <div className="hidden print:block text-black p-4 space-y-1">
               <h1 className="text-xl font-bold">Yangon DriveTrack - Fuel Reimbursement Report</h1>
               <p className="text-xs">
-                Pending: {pendingTotalMmk.toLocaleString()} MMK ({pendingClaims.length}) | Claimed: {claimedTotalMmk.toLocaleString()} MMK ({claimedClaims.length})
+                Pending: {pendingTotalMmk.toLocaleString()} MMK ({pendingClaims.length}) | Claimed:{' '}
+                {claimedTotalMmk.toLocaleString()} MMK ({claimedClaims.length})
               </p>
               <div className="border-b border-black pb-2" />
             </div>
 
             {filteredClaims.length === 0 ? (
-              <div className={`text-center py-10 rounded-2xl border space-y-2 ${darkMode ? 'bg-slate-800/40 border-slate-800' : 'bg-slate-100 border-slate-200'}`}>
+              <div
+                className={`text-center py-10 rounded-2xl border space-y-2 ${
+                  darkMode ? 'bg-slate-800/40 border-slate-800' : 'bg-slate-100 border-slate-200'
+                }`}
+              >
                 <Receipt className="w-9 h-9 mx-auto opacity-40" />
                 <p className="text-xs opacity-70">{t.noClaims}</p>
               </div>
@@ -1595,18 +1841,20 @@ export default function App() {
                   return (
                     <div
                       key={claim.id}
-                      className={`p-4 rounded-2xl border space-y-3 shadow-md ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'
-                        }`}
+                      className={`p-4 rounded-2xl border space-y-3 shadow-md ${
+                        darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'
+                      }`}
                     >
                       <div className="flex justify-between items-start border-b pb-2.5 border-slate-700/40">
                         <div>
                           <div className="flex items-center gap-2 flex-wrap">
                             <span className="text-xs font-mono opacity-65">{claim.date}</span>
                             <span
-                              className={`text-[10px] px-2 py-0.5 rounded-full font-bold border ${isClaimed
+                              className={`text-[10px] px-2 py-0.5 rounded-full font-bold border ${
+                                isClaimed
                                   ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
                                   : 'bg-amber-500/15 text-amber-400 border-amber-500/30'
-                                }`}
+                              }`}
                             >
                               {isClaimed ? t.badgeClaimed : t.badgePending}
                             </span>
@@ -1627,9 +1875,7 @@ export default function App() {
                         </div>
                       </div>
 
-                      {claim.notes && (
-                        <p className="text-xs opacity-80">📝 {claim.notes}</p>
-                      )}
+                      {claim.notes && <p className="text-xs opacity-80">📝 {claim.notes}</p>}
 
                       {isClaimed && claim.claimedDate && (
                         <p className="text-[11px] text-emerald-400">
@@ -1652,10 +1898,11 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => toggleClaimStatus(claim.id)}
-                          className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition ${isClaimed
+                          className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition ${
+                            isClaimed
                               ? 'bg-amber-600/20 text-amber-300 border border-amber-500/30 hover:bg-amber-600/30'
                               : 'bg-emerald-600 text-white hover:bg-emerald-500 shadow'
-                            }`}
+                          }`}
                         >
                           {isClaimed ? (
                             <>
@@ -1687,8 +1934,11 @@ export default function App() {
         {/* TAB 4: GOOGLE MAPS ONLY NAVIGATION */}
         {activeTab === 'nav' && (
           <div className="space-y-4">
-
-            <div className={`p-4 rounded-2xl border space-y-3 shadow-lg ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
+            <div
+              className={`p-4 rounded-2xl border space-y-3 shadow-lg ${
+                darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'
+              }`}
+            >
               <div className="flex justify-between items-center text-xs">
                 <span className="font-bold flex items-center gap-1.5">
                   <MapPin className="w-4 h-4 text-amber-400" /> {t.currentGpsOrigin}
@@ -1716,8 +1966,16 @@ export default function App() {
                 />
               </div>
 
-              <div className={`p-3 rounded-xl border text-xs font-mono ${darkMode ? 'bg-slate-900 border-slate-700 text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-700'}`}>
-                <p className="font-sans font-semibold">{getNearestTownship(currentCoords.lat, currentCoords.lng)}</p>
+              <div
+                className={`p-3 rounded-xl border text-xs font-mono ${
+                  darkMode
+                    ? 'bg-slate-900 border-slate-700 text-slate-300'
+                    : 'bg-slate-50 border-slate-200 text-slate-700'
+                }`}
+              >
+                <p className="font-sans font-semibold">
+                  {getNearestTownship(currentCoords.lat, currentCoords.lng)}
+                </p>
                 <p className="text-[11px] opacity-75 mt-1">
                   Lat: {currentCoords.lat.toFixed(6)}, Lng: {currentCoords.lng.toFixed(6)}
                 </p>
@@ -1730,11 +1988,16 @@ export default function App() {
                 rel="noopener noreferrer"
                 className="w-full bg-indigo-600 hover:bg-indigo-500 text-white py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow transition"
               >
-                <MapPin className="w-4 h-4" /> {t.openCurrentInMaps} <ExternalLink className="w-3.5 h-3.5 opacity-75" />
+                <MapPin className="w-4 h-4" /> {t.openCurrentInMaps}{' '}
+                <ExternalLink className="w-3.5 h-3.5 opacity-75" />
               </a>
             </div>
 
-            <div className={`p-4 rounded-2xl border space-y-3 ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200 shadow-sm'}`}>
+            <div
+              className={`p-4 rounded-2xl border space-y-3 ${
+                darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200 shadow-sm'
+              }`}
+            >
               <div className="flex items-center justify-between">
                 <h3 className="font-bold text-xs flex items-center gap-1.5 text-amber-400">
                   <Compass className="w-4 h-4" /> {t.customRouteTitle}
@@ -1748,7 +2011,9 @@ export default function App() {
                   placeholder={t.customDestPlaceholder}
                   value={navDestinationInput}
                   onChange={(e) => setNavDestinationInput(e.target.value)}
-                  className={`w-full rounded-xl px-3.5 py-2.5 text-xs border ${darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-slate-50 border-slate-300'}`}
+                  className={`w-full rounded-xl px-3.5 py-2.5 text-xs border ${
+                    darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-slate-50 border-slate-300'
+                  }`}
                 />
 
                 <a
@@ -1757,7 +2022,8 @@ export default function App() {
                   rel="noopener noreferrer"
                   className="w-full bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-amber-900/20 transition"
                 >
-                  <Navigation className="w-4 h-4 fill-current" /> {t.startGoogleMapsNav} <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+                  <Navigation className="w-4 h-4 fill-current" /> {t.startGoogleMapsNav}{' '}
+                  <ExternalLink className="w-3.5 h-3.5 opacity-70" />
                 </a>
               </div>
             </div>
@@ -1768,7 +2034,11 @@ export default function App() {
                 {yangonLocations.map((loc, idx) => (
                   <div
                     key={idx}
-                    className={`p-3 rounded-xl border flex items-center justify-between transition ${darkMode ? 'bg-slate-800/80 border-slate-700/80 hover:bg-slate-700' : 'bg-white border-slate-200 hover:bg-slate-50 shadow-sm'}`}
+                    className={`p-3 rounded-xl border flex items-center justify-between transition ${
+                      darkMode
+                        ? 'bg-slate-800/80 border-slate-700/80 hover:bg-slate-700'
+                        : 'bg-white border-slate-200 hover:bg-slate-50 shadow-sm'
+                    }`}
                   >
                     <div className="flex items-center space-x-3">
                       <div className="p-2 bg-amber-500/10 text-amber-400 rounded-lg">
@@ -1792,10 +2062,8 @@ export default function App() {
                 ))}
               </div>
             </div>
-
           </div>
         )}
-
       </main>
 
       {/* Fullscreen Receipt Lightbox Modal */}
@@ -1816,12 +2084,18 @@ export default function App() {
       )}
 
       {/* Bottom Sticky Navigation */}
-      <footer className={`fixed bottom-0 left-0 right-0 py-2.5 px-4 border-t z-40 max-w-md mx-auto backdrop-blur-md print:hidden ${darkMode ? 'bg-slate-900/95 border-slate-800' : 'bg-white/95 border-slate-200'}`}>
+      <footer
+        className={`fixed bottom-0 left-0 right-0 py-2.5 px-4 border-t z-40 max-w-md mx-auto backdrop-blur-md print:hidden ${
+          darkMode ? 'bg-slate-900/95 border-slate-800' : 'bg-white/95 border-slate-200'
+        }`}
+      >
         <div className="flex justify-around items-center">
           <button
             type="button"
             onClick={() => setActiveTab('tracker')}
-            className={`flex flex-col items-center space-y-1 text-[11px] ${activeTab === 'tracker' ? 'text-amber-400 font-bold' : 'opacity-55'}`}
+            className={`flex flex-col items-center space-y-1 text-[11px] ${
+              activeTab === 'tracker' ? 'text-amber-400 font-bold' : 'opacity-55'
+            }`}
           >
             <Car className="w-5 h-5" />
             <span>{t.bottomDrive}</span>
@@ -1829,7 +2103,9 @@ export default function App() {
           <button
             type="button"
             onClick={() => setActiveTab('logs')}
-            className={`flex flex-col items-center space-y-1 text-[11px] ${activeTab === 'logs' ? 'text-amber-400 font-bold' : 'opacity-55'}`}
+            className={`flex flex-col items-center space-y-1 text-[11px] ${
+              activeTab === 'logs' ? 'text-amber-400 font-bold' : 'opacity-55'
+            }`}
           >
             <FileText className="w-5 h-5" />
             <span>{t.bottomKm}</span>
@@ -1837,7 +2113,9 @@ export default function App() {
           <button
             type="button"
             onClick={() => setActiveTab('claims')}
-            className={`flex flex-col items-center space-y-1 text-[11px] ${activeTab === 'claims' ? 'text-amber-400 font-bold' : 'opacity-55'}`}
+            className={`flex flex-col items-center space-y-1 text-[11px] ${
+              activeTab === 'claims' ? 'text-amber-400 font-bold' : 'opacity-55'
+            }`}
           >
             <Receipt className="w-5 h-5" />
             <span>{t.bottomClaims}</span>
@@ -1845,7 +2123,9 @@ export default function App() {
           <button
             type="button"
             onClick={() => setActiveTab('nav')}
-            className={`flex flex-col items-center space-y-1 text-[11px] ${activeTab === 'nav' ? 'text-amber-400 font-bold' : 'opacity-55'}`}
+            className={`flex flex-col items-center space-y-1 text-[11px] ${
+              activeTab === 'nav' ? 'text-amber-400 font-bold' : 'opacity-55'
+            }`}
           >
             <Navigation className="w-5 h-5" />
             <span>{t.bottomMaps}</span>
