@@ -1,0 +1,1857 @@
+import React, { useState, useEffect, useRef } from 'react';
+import {
+  Car,
+  MapPin,
+  Navigation,
+  PenTool,
+  FileText,
+  Download,
+  Trash2,
+  Play,
+  Square,
+  Fuel,
+  RotateCcw,
+  Printer,
+  Search,
+  Crosshair,
+  Moon,
+  Sun,
+  ExternalLink,
+  Compass,
+  Receipt,
+  CheckCircle2,
+  Clock,
+  Camera,
+  Plus,
+  Languages
+} from 'lucide-react';
+
+const TRANSLATIONS = {
+  mm: {
+    appSubtitle: '၈ ကီလိုမီတာ = ၁ လီတာ • Google Maps • ဆီဖိုးတောင်း',
+    rateBadge: '၈ ကီလို = ၁ လီတာ',
+    tabTracker: 'ခရီးစဉ်',
+    tabLogs: 'KM မှတ်တမ်း',
+    tabClaims: 'ဆီဖိုး',
+    tabNav: 'မြေပုံ',
+    bottomDrive: 'ခရီးစဉ်သွင်း',
+    bottomKm: 'KM Report',
+    bottomClaims: 'ဆီဖိုးတောင်း',
+    bottomMaps: 'Google Maps',
+    todayDistance: 'ယနေ့ အကွာအဝေး',
+    todayFuel: 'ယနေ့ ကုန်ဆီ',
+    kmUnit: 'ကီလို',
+    litersUnit: 'လီတာ',
+    refreshGps: 'GPS ပြန်ယူမည်',
+    locating: 'ရှာနေသည်...',
+    activeTrip: 'ခရီးစဉ် သွားနေဆဲ',
+    startNewTrip: 'ခရီးစဉ် အသစ်စတင်မည်',
+    loggingActive: 'မှတ်တမ်းယူနေသည်',
+    startKmLabel: 'စတင် ကီလိုမီတာ (Start KM)',
+    startKmPlaceholder: 'ဥပမာ - 45280',
+    routeCategory: 'ခရီးစဉ် လမ်းကြောင်းအမျိုးအစား',
+    salesPassenger: 'လိုက်ပါသူ (Sales)',
+    passengerPlaceholder: 'ဥပမာ - ကိုအောင်',
+    targetDestination: 'သွားမည့်နေရာ',
+    destPlaceholder: 'ဥပမာ - Myanmar Plaza',
+    startTripBtn: 'ခရီးစဉ် စတင်မည်',
+    tripCategoryLbl: 'ခရီးစဉ်အမျိုးအစား:',
+    startKmLbl: 'စတင် KM:',
+    startTimeLbl: 'စတင်ချိန်:',
+    openGoogleMapsForDest: 'Google Maps ဖြင့် လမ်းကြောင်းကြည့်ရန်',
+    endKmLabel: 'အဆုံး ကီလိုမီတာ (End KM)',
+    endKmPlaceholder: 'ထက် ပိုများရမည်',
+    distanceTravelled: 'သွားခဲ့သော အကွာအဝေး:',
+    fuelConsumed: 'ကုန်ကျမည့် ဆီ (8 km/L):',
+    purposeLabel: 'အကြောင်းအရာ / မှတ်ချက်',
+    purposePlaceholder: 'ဥပမာ - Client Visit',
+    signatureLabel: 'လိုက်ပါသူ လက်မှတ်',
+    clearBtn: 'ပြန်ဖျက်မည်',
+    signPlaceholder: 'မျက်နှာပြင်ပေါ်တွင် လက်မှတ်ထိုးပါ',
+    endTripBtn: 'ခရီးစဉ် ပြီးဆုံးပြီး သိမ်းဆည်းမည်',
+    searchKmPlaceholder: 'အမည်၊ နေရာ၊ နေ့စွဲ ရှာရန်...',
+    noKmLogs: 'ကီလိုမီတာ မှတ်တမ်း မရှိသေးပါ။ ခရီးစဉ်များ စတင်လိုက်ပါ။',
+    fromLbl: 'စတင်ရာ:',
+    toLbl: 'အဆုံးနေရာ:',
+    passengerCap: 'လိုက်ပါသူ:',
+    purposeCap: 'အကြောင်းအရာ:',
+    memberSig: 'Sales အဖွဲ့ဝင် လက်မှတ်',
+    openGoogleMaps: 'Google Maps ဖွင့်မည်',
+    deleteBtn: 'ဖျက်မည်',
+    pendingTitle: 'မရသေး (Pending)',
+    claimedTitle: 'ရပြီး (Claimed)',
+    vouchersUnit: 'ဘောက်ချာ',
+    addClaimTitle: 'ဆီဘောက်ချာ အသစ်သွင်းရန်',
+    photoVoucherBadge: 'ပုံ + ဘောက်ချာ',
+    receiptPhotoLbl: 'ဘောက်ချာပုံ ရိုက်တင်ရန် (Receipt Photo)',
+    changePhotoText: 'ပုံပြောင်းရန် ပြန်နှိပ်ပါ',
+    pickPhotoText: 'ကင်မရာဖြင့် ရိုက်ရန် (သို့) ပုံရွေးရန်',
+    stationLbl: 'ဆိုင်အမည်',
+    stationPlaceholder: 'ဥပမာ - MAX ENERGY',
+    dateLbl: 'နေ့စွဲ',
+    voucherLbl: 'ဘောက်ချာနံပါတ်',
+    voucherPlaceholder: 'ဥပမာ - H 11 20261201-0009',
+    fuelAndCarLbl: 'ဆီအမျိုးအစား & ကားနံပါတ်',
+    litersLbl: 'လီတာ (Liters)',
+    pricePerLiterLbl: '၁ လီတာဈေး',
+    totalMmkLbl: 'စုစုပေါင်း (MMK)',
+    claimStatusLbl: 'ငွေရရှိမှု အခြေအနေ',
+    statusPendingOpt: 'မရသေး (Pending)',
+    statusClaimedOpt: 'ရပြီး (Claimed)',
+    notesLbl: 'မှတ်ချက်',
+    notesPlaceholder: 'ဥပမာ - ရုံးတင်ပြီး',
+    saveClaimBtn: 'ဆီဖိုးမှတ်တမ်း သိမ်းဆည်းမည်',
+    searchClaimPlaceholder: 'ဆိုင်အမည်၊ ဘောက်ချာ၊ နေ့စွဲ ရှာရန်...',
+    filterAll: 'အားလုံး',
+    filterPending: 'မရသေး',
+    filterClaimed: 'ရပြီး',
+    noClaims: 'ဆီဖိုးတောင်းခံမှု မှတ်တမ်း မရှိသေးပါ။',
+    badgeClaimed: '✓ ရပြီး (Claimed)',
+    badgePending: '⏳ မရသေး (Pending)',
+    claimedDateLbl: 'ငွေပြန်ရသည့်နေ့:',
+    markAsPending: 'မရသေးသို့ ပြန်ပြောင်းရန်',
+    markAsClaimed: 'ရပြီး (Mark Claimed)',
+    closePreview: 'ပိတ်ရန် မျက်နှာပြင်ကို နှိပ်ပါ',
+    currentGpsOrigin: 'လက်ရှိ GPS တည်နေရာ',
+    openCurrentInMaps: 'လက်ရှိနေရာကို Google Maps တွင် ကြည့်ရန်',
+    customRouteTitle: 'လမ်းကြောင်း ကိုယ်တိုင်ရှာရန်',
+    drivingMode: 'ကားမောင်းလမ်းကြောင်း',
+    customDestPlaceholder: 'သွားလိုသည့် နေရာရိုက်ပါ (ဥပမာ - Myanmar Plaza)',
+    startGoogleMapsNav: 'Google Maps ဖြင့် လမ်းညွှန်စတင်မည်',
+    presetsTitle: 'ရန်ကုန် အမြန်သွားနေရာများ (နှိပ်ပါ)',
+    alertInvalidStartKm: 'ကျေးဇူးပြု၍ စတင် ကီလိုမီတာ (Odometer Reading) ကို အမှန်ထည့်ပါ။',
+    alertInvalidEndKm: 'အဆုံး ကီလိုမီတာသည် စတင် ကီလိုမီတာထက် ပိုများရပါမည်။',
+    alertMissingPassenger: 'လိုက်ပါသူ (Sales Team Member) အမည် ထည့်ပါ။',
+    alertMissingSignature: 'ကျေးဇူးပြု၍ ခရီးသည် လက်မှတ် (Signature) ထိုးခိုင်းပါ။',
+    alertTripSaved: (km, l) => `ခရီးစဉ် သိမ်းဆည်းပြီးပါပြီ!\nအကွာအဝေး: ${km} KM\nကုန်ကျခဲ့သော ဆီ: ${l} လီတာ (L)`,
+    alertNoLogsExport: 'ထုတ်ယူရန် မှတ်တမ်း မရှိသေးပါ။',
+    alertMissingAmount: 'ကျေးဇူးပြု၍ ကျသင့်ငွေ (MMK) ထည့်သွင်းပါ။',
+    alertClaimSaved: 'ဆီဖိုးတောင်းခံမှု မှတ်တမ်း သိမ်းဆည်းပြီးပါပြီ။',
+    confirmDeleteLog: 'ဒီမှတ်တမ်းကို ဖျက်ရန် သေချာပါသလား?',
+    confirmDeleteClaim: 'ဒီဆီဘောက်ချာ မှတ်တမ်းကို ဖျက်ရန် သေချာပါသလား?',
+    gpsFallbackErr: 'GPS ခွင့်ပြုချက် မရသေးပါ၊ ရန်ကုန် ပုံမှန်တည်နေရာကို ပြထားသည်။',
+    gpsUnsupportedErr: 'ဤ Browser တွင် GPS မရပါ၊ ရန်ကုန် ပုံမှန်တည်နေရာကို ပြထားသည်။'
+  },
+  en: {
+    appSubtitle: '8 km / L • Google Maps • Fuel Claims',
+    rateBadge: '8 km = 1 L',
+    tabTracker: 'Tracker',
+    tabLogs: 'KM Log',
+    tabClaims: 'Claims',
+    tabNav: 'Maps',
+    bottomDrive: 'Drive Log',
+    bottomKm: 'KM Report',
+    bottomClaims: 'Fuel Claim',
+    bottomMaps: 'Google Maps',
+    todayDistance: 'Today Distance',
+    todayFuel: 'Today Fuel Used',
+    kmUnit: 'KM',
+    litersUnit: 'Liters',
+    refreshGps: 'Refresh GPS',
+    locating: 'Locating...',
+    activeTrip: 'Active Trip Logging',
+    startNewTrip: 'Start New Trip',
+    loggingActive: 'LOGGING ACTIVE',
+    startKmLabel: 'Start Odometer Reading (KM)',
+    startKmPlaceholder: 'e.g. 45280',
+    routeCategory: 'Trip Route Category',
+    salesPassenger: 'Sales Passenger',
+    passengerPlaceholder: 'e.g. Ko Aung',
+    targetDestination: 'Target Destination',
+    destPlaceholder: 'e.g. Myanmar Plaza',
+    startTripBtn: 'Start Trip Tracking',
+    tripCategoryLbl: 'Trip Category:',
+    startKmLbl: 'Start KM:',
+    startTimeLbl: 'Start Time:',
+    openGoogleMapsForDest: 'Open Google Maps Route',
+    endKmLabel: 'End Odometer Reading (KM)',
+    endKmPlaceholder: 'Must be greater than',
+    distanceTravelled: 'Distance Travelled:',
+    fuelConsumed: 'Fuel Consumed (8 km/L):',
+    purposeLabel: 'Purpose / Notes',
+    purposePlaceholder: 'e.g. Client Visit',
+    signatureLabel: 'Passenger Signature',
+    clearBtn: 'Clear',
+    signPlaceholder: 'Sign here on screen',
+    endTripBtn: 'Complete Trip & Save Log',
+    searchKmPlaceholder: 'Search passenger, destination, date...',
+    noKmLogs: 'No trip logs yet. Start a trip to record mileage.',
+    fromLbl: 'From:',
+    toLbl: 'To:',
+    passengerCap: 'PASSENGER:',
+    purposeCap: 'PURPOSE:',
+    memberSig: 'Sales Member Signature',
+    openGoogleMaps: 'Open Google Maps',
+    deleteBtn: 'Delete',
+    pendingTitle: 'Pending Claim',
+    claimedTitle: 'Claimed / Paid',
+    vouchersUnit: 'vouchers',
+    addClaimTitle: 'Add Fuel Receipt / Claim',
+    photoVoucherBadge: 'Photo + Voucher',
+    receiptPhotoLbl: 'Receipt Photo (Capture or Upload)',
+    changePhotoText: 'Tap to change photo',
+    pickPhotoText: 'Take photo or choose from gallery',
+    stationLbl: 'Station',
+    stationPlaceholder: 'e.g. MAX ENERGY',
+    dateLbl: 'Date',
+    voucherLbl: 'Voucher No',
+    voucherPlaceholder: 'e.g. H 11 20261201-0009',
+    fuelAndCarLbl: 'Fuel Type & Car No',
+    litersLbl: 'Liters',
+    pricePerLiterLbl: 'Price / Liter',
+    totalMmkLbl: 'Total (MMK)',
+    claimStatusLbl: 'Claim Status',
+    statusPendingOpt: 'Pending',
+    statusClaimedOpt: 'Claimed',
+    notesLbl: 'Notes',
+    notesPlaceholder: 'e.g. Submitted to office',
+    saveClaimBtn: 'Save Fuel Claim',
+    searchClaimPlaceholder: 'Search station, voucher, date...',
+    filterAll: 'All',
+    filterPending: 'Pending',
+    filterClaimed: 'Claimed',
+    noClaims: 'No fuel reimbursement claims recorded yet.',
+    badgeClaimed: '✓ Claimed',
+    badgePending: '⏳ Pending',
+    claimedDateLbl: 'Claimed on:',
+    markAsPending: 'Mark as Pending',
+    markAsClaimed: 'Mark Claimed',
+    closePreview: 'Tap anywhere to close',
+    currentGpsOrigin: 'Current GPS Origin',
+    openCurrentInMaps: 'Open Current Location in Google Maps',
+    customRouteTitle: 'Custom Google Maps Route',
+    drivingMode: 'Driving Mode',
+    customDestPlaceholder: 'Enter destination (e.g. Myanmar Plaza)',
+    startGoogleMapsNav: 'Start Google Maps Navigation',
+    presetsTitle: 'One-Tap Yangon Presets',
+    alertInvalidStartKm: 'Please enter a valid Start Odometer Reading (KM).',
+    alertInvalidEndKm: 'End Odometer Reading must be greater than Start Odometer Reading.',
+    alertMissingPassenger: 'Please enter the Sales Team Passenger name.',
+    alertMissingSignature: 'Please collect the passenger signature before saving.',
+    alertTripSaved: (km, l) => `Trip saved!\nDistance: ${km} KM\nFuel used: ${l} Liters (L)`,
+    alertNoLogsExport: 'No records available to export.',
+    alertMissingAmount: 'Please enter the total amount in MMK.',
+    alertClaimSaved: 'Fuel claim saved.',
+    confirmDeleteLog: 'Delete this trip log?',
+    confirmDeleteClaim: 'Delete this fuel claim record?',
+    gpsFallbackErr: 'GPS unavailable or denied; using default Yangon location.',
+    gpsUnsupportedErr: 'Geolocation not supported; using default Yangon location.'
+  }
+};
+
+export default function App() {
+  // Language State ('mm' | 'en')
+  const [lang, setLang] = useState(() => {
+    const savedLang = localStorage.getItem('ygn_drivetrack_lang');
+    return savedLang === 'en' ? 'en' : 'mm';
+  });
+  const t = TRANSLATIONS[lang];
+
+  useEffect(() => {
+    localStorage.setItem('ygn_drivetrack_lang', lang);
+  }, [lang]);
+
+  // App & Theme State
+  const [activeTab, setActiveTab] = useState('tracker'); // 'tracker' | 'logs' | 'claims' | 'nav'
+  const [darkMode, setDarkMode] = useState(true);
+  const KM_PER_LITER = 8.0; // Fixed fuel rate: 8 km per 1 Liter
+
+  // Trip Logging State
+  const [isTripActive, setIsTripActive] = useState(false);
+  const [startKm, setStartKm] = useState('');
+  const [endKm, setEndKm] = useState('');
+  const [tripType, setTripType] = useState('Home Parking to Office');
+  const [destination, setDestination] = useState('');
+  const [passengerName, setPassengerName] = useState('');
+  const [passengerDept] = useState('Sales Team');
+  const [purpose, setPurpose] = useState('');
+  const [startLocation, setStartLocation] = useState('Near Yankin Township (16.8409, 96.1735)');
+  const [startCoords, setStartCoords] = useState(null);
+  const [startTime, setStartTime] = useState(null);
+  const [signatureData, setSignatureData] = useState(null);
+
+  // GPS State (Google Maps / Geolocation only — No OpenStreetMap)
+  const [currentCoords, setCurrentCoords] = useState({ lat: 16.8409, lng: 96.1735 });
+  const [isLocating, setIsLocating] = useState(false);
+  const [gpsError, setGpsError] = useState(null);
+
+  // Stored Fuel Logs (Mileage)
+  const [tripLogs, setTripLogs] = useState([]);
+  const [filterType, setFilterType] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  // Fuel Claims State (Receipt Upload & Claimed vs Pending)
+  const [fuelClaims, setFuelClaims] = useState([]);
+  const [claimFilter, setClaimFilter] = useState('All'); // 'All' | 'Pending' | 'Claimed'
+  const [claimSearch, setClaimSearch] = useState('');
+  const [previewReceipt, setPreviewReceipt] = useState(null);
+  const [claimForm, setClaimForm] = useState({
+    date: new Date().toLocaleDateString('en-GB'),
+    station: '',
+    voucherNo: '',
+    carNo: '1Q/1669',
+    fuelType: '95 Ron',
+    liters: '',
+    pricePerLiter: '',
+    amountMmk: '',
+    status: 'Pending',
+    receiptImage: null,
+    notes: ''
+  });
+
+  // Navigation Search Input
+  const [navDestinationInput, setNavDestinationInput] = useState('');
+
+  // Signature Pad Refs
+  const canvasRef = useRef(null);
+  const [isDrawing, setIsDrawing] = useState(false);
+
+  // Yangon Townships for Immediate Nearest Location Resolution
+  const yangonTownships = [
+    { name: 'Hlaing Township', lat: 16.8420, lng: 96.1250 },
+    { name: 'Kamayut Township', lat: 16.8258, lng: 96.1308 },
+    { name: 'Sanchaung Township', lat: 16.8055, lng: 96.1360 },
+    { name: 'Bahan Township', lat: 16.8140, lng: 96.1560 },
+    { name: 'Yankin Township', lat: 16.8350, lng: 96.1650 },
+    { name: 'Mayangone Township', lat: 16.8750, lng: 96.1400 },
+    { name: 'Insein Township', lat: 16.8950, lng: 96.1000 },
+    { name: 'Hlaingthaya Township', lat: 16.8650, lng: 96.0550 },
+    { name: 'Mingaladon Township', lat: 16.9500, lng: 96.1350 },
+    { name: 'North Okkalapa Township', lat: 16.9150, lng: 96.1850 },
+    { name: 'South Okkalapa Township', lat: 16.8530, lng: 96.1880 },
+    { name: 'Thingangyun Township', lat: 16.8200, lng: 96.2000 },
+    { name: 'Tamwe Township', lat: 16.8080, lng: 96.1750 },
+    { name: 'Pabedan Township', lat: 16.7788, lng: 96.1558 },
+    { name: 'Kyauktada Township', lat: 16.7745, lng: 96.1588 },
+    { name: 'Latha Township', lat: 16.7760, lng: 96.1480 },
+    { name: 'Lanmadaw Township', lat: 16.7770, lng: 96.1430 },
+    { name: 'Botahtaung Township', lat: 16.7750, lng: 96.1730 },
+    { name: 'Pazundaung Township', lat: 16.7850, lng: 96.1820 },
+    { name: 'Dagon Township', lat: 16.7950, lng: 96.1500 },
+    { name: 'Ahlone Township', lat: 16.7880, lng: 96.1330 },
+    { name: 'Dawbon Township', lat: 16.7820, lng: 96.2050 },
+    { name: 'Thaketa Township', lat: 16.7920, lng: 96.2150 },
+    { name: 'Thanlyin Area', lat: 16.7725, lng: 96.2428 },
+    { name: 'Kyauktan / Thilawa Area', lat: 16.6713, lng: 96.2573 }
+  ];
+
+  // Essential Yangon Destinations for One-Tap Google Maps Navigation
+  const yangonLocations = [
+    { name: 'Home Parking', address: 'Home Parking Location', query: 'Home Parking, Yangon' },
+    { name: 'Office', address: 'Office Location, Yangon', query: 'Office, Yangon' },
+    { name: 'Junction City', address: 'Bogyoke Aung San Rd, Pabedan', query: 'Junction City, Yangon' },
+    { name: 'Myanmar Plaza', address: 'Kaba Aye Pagoda Rd, Bahan', query: 'Myanmar Plaza, Yangon' },
+    { name: 'Yangon International Airport', address: 'Mingaladon Township', query: 'Yangon International Airport' },
+    { name: 'Thilawa SEZ', address: 'Kyauktan Township', query: 'Thilawa Special Economic Zone, Yangon' },
+    { name: 'Sule Square', address: 'Sule Pagoda Rd, Kyauktada', query: 'Sule Square, Yangon' },
+    { name: 'Hledan Centre', address: 'Pyay Road, Kamayut', query: 'Hledan Centre, Yangon' },
+    { name: 'Star City Thanlyin', address: 'Thanlyin Township', query: 'Star City, Thanlyin, Yangon' },
+    { name: 'South Okkalapa Town Hall', address: 'South Okkalapa', query: 'South Okkalapa Township, Yangon' },
+    { name: 'Dagon Centre 2', address: 'Pyay Road, Sanchaung', query: 'Dagon Centre 2, Yangon' }
+  ];
+
+  const getNearestTownship = (lat, lng) => {
+    let best = yangonTownships[0];
+    let minDist = Infinity;
+
+    for (const loc of yangonTownships) {
+      const dLat = lat - loc.lat;
+      const dLng = lng - loc.lng;
+      const dist = Math.sqrt(dLat * dLat + dLng * dLng);
+      if (dist < minDist) {
+        minDist = dist;
+        best = loc;
+      }
+    }
+
+    if (minDist > 0.09) {
+      return lang === 'mm' ? 'ရန်ကုန်ဒေသအနီး' : 'Near Yangon Region';
+    }
+    return lang === 'mm' ? `${best.name} အနီး` : `Near ${best.name}`;
+  };
+
+  const formatCoordsLabel = (lat, lng) => {
+    const nLat = Number(lat);
+    const nLng = Number(lng);
+    return `${getNearestTownship(nLat, nLng)} (${nLat.toFixed(4)}, ${nLng.toFixed(4)})`;
+  };
+
+  // Acquire Live GPS Coordinates
+  const fetchLiveGPS = () => {
+    setIsLocating(true);
+    setGpsError(null);
+
+    if ('geolocation' in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+          setCurrentCoords({ lat, lng });
+
+          const label = formatCoordsLabel(lat, lng);
+          if (!isTripActive) {
+            setStartLocation(label);
+            setStartCoords({ lat, lng });
+          }
+          setIsLocating(false);
+        },
+        () => {
+          setGpsError(t.gpsFallbackErr);
+          const fallbackLat = 16.8409;
+          const fallbackLng = 96.1735;
+          setCurrentCoords({ lat: fallbackLat, lng: fallbackLng });
+          if (!isTripActive) {
+            setStartLocation(formatCoordsLabel(fallbackLat, fallbackLng));
+            setStartCoords({ lat: fallbackLat, lng: fallbackLng });
+          }
+          setIsLocating(false);
+        },
+        { timeout: 10000, enableHighAccuracy: true }
+      );
+    } else {
+      setGpsError(t.gpsUnsupportedErr);
+      setStartLocation(formatCoordsLabel(16.8409, 96.1735));
+      setIsLocating(false);
+    }
+  };
+
+  // Load persistent records on mount
+  useEffect(() => {
+    try {
+      const savedLogs = localStorage.getItem('ygn_fuel_logs_v4');
+      if (savedLogs) setTripLogs(JSON.parse(savedLogs));
+    } catch (e) {
+      console.error(e);
+    }
+
+    try {
+      const savedClaims = localStorage.getItem('ygn_fuel_claims_v1');
+      if (savedClaims) setFuelClaims(JSON.parse(savedClaims));
+    } catch (e) {
+      console.error(e);
+    }
+
+    setStartLocation(formatCoordsLabel(currentCoords.lat, currentCoords.lng));
+
+    try {
+      const activeTrip = localStorage.getItem('ygn_active_trip_v4');
+      if (activeTrip) {
+        const parsed = JSON.parse(activeTrip);
+        setIsTripActive(true);
+        setStartKm(parsed.startKm);
+        setStartTime(parsed.startTime);
+        setStartLocation(parsed.startLocation || formatCoordsLabel(currentCoords.lat, currentCoords.lng));
+        setStartCoords(parsed.startCoords || currentCoords);
+        setDestination(parsed.destination || '');
+        setPassengerName(parsed.passengerName || '');
+        setTripType(parsed.tripType || 'Home Parking to Office');
+      }
+    } catch (e) {
+      console.error(e);
+    }
+
+    fetchLiveGPS();
+  }, []);
+
+  // Save logs & claims changes
+  useEffect(() => {
+    localStorage.setItem('ygn_fuel_logs_v4', JSON.stringify(tripLogs));
+  }, [tripLogs]);
+
+  useEffect(() => {
+    localStorage.setItem('ygn_fuel_claims_v1', JSON.stringify(fuelClaims));
+  }, [fuelClaims]);
+
+  // Handle trip type dropdown and auto-fill common destination
+  const handleTripTypeChange = (val) => {
+    setTripType(val);
+    if (val === 'Home Parking to Office' && !destination) {
+      setDestination('Office');
+    } else if (val === 'Office to Home Parking' && !destination) {
+      setDestination('Home Parking');
+    }
+  };
+
+  // Construct Google Maps Directions / Search URL
+  const buildGoogleMapsUrl = (targetLocation) => {
+    const cleanTarget = (targetLocation || navDestinationInput || destination || '').trim();
+    const hasOrigin = currentCoords && currentCoords.lat && currentCoords.lng;
+
+    if (cleanTarget) {
+      const encodedDest = encodeURIComponent(cleanTarget);
+      if (hasOrigin) {
+        return `https://www.google.com/maps/dir/?api=1&origin=${currentCoords.lat},${currentCoords.lng}&destination=${encodedDest}&travelmode=driving`;
+      }
+      return `https://www.google.com/maps/dir/?api=1&destination=${encodedDest}&travelmode=driving`;
+    }
+
+    if (hasOrigin) {
+      return `https://www.google.com/maps/search/?api=1&query=${currentCoords.lat},${currentCoords.lng}`;
+    }
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Yangon, Myanmar')}`;
+  };
+
+  // Start Trip Logic
+  const handleStartTrip = () => {
+    if (!startKm || isNaN(startKm) || Number(startKm) <= 0) {
+      alert(t.alertInvalidStartKm);
+      return;
+    }
+
+    const now = new Date().toISOString();
+    setStartTime(now);
+    setIsTripActive(true);
+
+    const tripData = {
+      startKm: Number(startKm),
+      startTime: now,
+      startLocation,
+      startCoords: startCoords || currentCoords,
+      destination,
+      passengerName,
+      tripType
+    };
+    localStorage.setItem('ygn_active_trip_v4', JSON.stringify(tripData));
+  };
+
+  // Touch Signature Pad Logic
+  const startDrawing = (e) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+    ctx.beginPath();
+    ctx.moveTo(clientX - rect.left, clientY - rect.top);
+    setIsDrawing(true);
+  };
+
+  const draw = (e) => {
+    if (!isDrawing) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+    ctx.lineWidth = 2.5;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineTo(clientX - rect.left, clientY - rect.top);
+    ctx.stroke();
+  };
+
+  const stopDrawing = () => {
+    if (!isDrawing) return;
+    setIsDrawing(false);
+    const canvas = canvasRef.current;
+    if (canvas) {
+      setSignatureData(canvas.toDataURL('image/png'));
+    }
+  };
+
+  const clearSignature = () => {
+    const canvas = canvasRef.current;
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      setSignatureData(null);
+    }
+  };
+
+  // End Trip & Save Liters
+  const handleEndTrip = () => {
+    if (!endKm || isNaN(endKm) || Number(endKm) <= Number(startKm)) {
+      alert(t.alertInvalidEndKm);
+      return;
+    }
+
+    if (!passengerName.trim()) {
+      alert(t.alertMissingPassenger);
+      return;
+    }
+
+    if (!signatureData) {
+      alert(t.alertMissingSignature);
+      return;
+    }
+
+    const endAddr = formatCoordsLabel(currentCoords.lat, currentCoords.lng);
+    const totalKm = Number((Number(endKm) - Number(startKm)).toFixed(2));
+    const totalLiters = Number((totalKm / KM_PER_LITER).toFixed(2)); // Strict 8 KM / L
+    const endTime = new Date().toISOString();
+
+    const newLog = {
+      id: Date.now().toString(),
+      date: new Date().toLocaleDateString('en-GB'),
+      startTime,
+      endTime,
+      startKm: Number(startKm),
+      endKm: Number(endKm),
+      totalKm,
+      totalLiters,
+      tripType,
+      startLocation,
+      endLocation: endAddr,
+      destination: destination || 'Yangon Destination',
+      passengerName,
+      passengerDept,
+      purpose: purpose || 'Client Visit',
+      signature: signatureData
+    };
+
+    setTripLogs([newLog, ...tripLogs]);
+    localStorage.removeItem('ygn_active_trip_v4');
+
+    setIsTripActive(false);
+    setStartKm(endKm);
+    setEndKm('');
+    setDestination('');
+    setPassengerName('');
+    setPurpose('');
+    setSignatureData(null);
+    clearSignature();
+
+    alert(t.alertTripSaved(totalKm, totalLiters));
+  };
+
+  // Compress receipt image before storing in localStorage
+  const handleReceiptImageChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const maxW = 900;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const compressed = canvas.toDataURL('image/jpeg', 0.72);
+        setClaimForm((prev) => ({
+          ...prev,
+          receiptImage: compressed
+        }));
+      };
+      img.src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  // Auto-calculate MMK or Liters in Fuel Claim Form
+  const handleClaimFieldChange = (field, value) => {
+    setClaimForm((prev) => {
+      const updated = { ...prev, [field]: value };
+      const l = parseFloat(field === 'liters' ? value : updated.liters);
+      const p = parseFloat(field === 'pricePerLiter' ? value : updated.pricePerLiter);
+      if ((field === 'liters' || field === 'pricePerLiter') && !isNaN(l) && !isNaN(p)) {
+        updated.amountMmk = Math.round(l * p).toString();
+      }
+      return updated;
+    });
+  };
+
+  // Save new Fuel Claim
+  const handleAddFuelClaim = (e) => {
+    e.preventDefault();
+    if (!claimForm.amountMmk || Number(claimForm.amountMmk) <= 0) {
+      alert(t.alertMissingAmount);
+      return;
+    }
+
+    const newClaimItem = {
+      id: Date.now().toString(),
+      date: claimForm.date || new Date().toLocaleDateString('en-GB'),
+      station: claimForm.station.trim() || 'Fuel Station',
+      voucherNo: claimForm.voucherNo.trim() || '-',
+      carNo: claimForm.carNo.trim() || '1Q/1669',
+      fuelType: claimForm.fuelType || '95 Ron',
+      liters: Number(claimForm.liters || 0),
+      pricePerLiter: Number(claimForm.pricePerLiter || 0),
+      amountMmk: Number(claimForm.amountMmk),
+      status: claimForm.status, // 'Pending' | 'Claimed'
+      claimedDate: claimForm.status === 'Claimed' ? new Date().toLocaleDateString('en-GB') : null,
+      receiptImage: claimForm.receiptImage,
+      notes: claimForm.notes.trim()
+    };
+
+    setFuelClaims([newClaimItem, ...fuelClaims]);
+    setClaimForm({
+      date: new Date().toLocaleDateString('en-GB'),
+      station: '',
+      voucherNo: '',
+      carNo: claimForm.carNo || '1Q/1669',
+      fuelType: '95 Ron',
+      liters: '',
+      pricePerLiter: '',
+      amountMmk: '',
+      status: 'Pending',
+      receiptImage: null,
+      notes: ''
+    });
+
+    alert(t.alertClaimSaved);
+  };
+
+  // Toggle Claim Status: Pending <-> Claimed
+  const toggleClaimStatus = (id) => {
+    setFuelClaims((prev) =>
+      prev.map((c) =>
+        c.id === id
+          ? {
+            ...c,
+            status: c.status === 'Claimed' ? 'Pending' : 'Claimed',
+            claimedDate: c.status === 'Claimed' ? null : new Date().toLocaleDateString('en-GB')
+          }
+          : c
+      )
+    );
+  };
+
+  const deleteClaim = (id) => {
+    if (window.confirm(t.confirmDeleteClaim)) {
+      setFuelClaims((prev) => prev.filter((c) => c.id !== id));
+    }
+  };
+
+  // CSV Export for Trip Logs
+  const exportCSV = () => {
+    if (tripLogs.length === 0) {
+      alert(t.alertNoLogsExport);
+      return;
+    }
+
+    const headers = ['Date', 'Start Time', 'End Time', 'Category', 'Start KM', 'End KM', 'Total KM', 'Fuel Used (Liters)', 'Passenger', 'Dept', 'Destination', 'Purpose'];
+    const rows = filteredLogs.map((l) => [
+      l.date,
+      new Date(l.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      new Date(l.endTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      `"${l.tripType}"`,
+      l.startKm,
+      l.endKm,
+      l.totalKm,
+      l.totalLiters,
+      `"${l.passengerName}"`,
+      `"${l.passengerDept}"`,
+      `"${l.destination}"`,
+      `"${l.purpose}"`
+    ]);
+
+    const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map((e) => e.join(','))].join('\n');
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement('a');
+    link.setAttribute('href', encodedUri);
+    link.setAttribute('download', `Yangon_Drive_Log_${new Date().toISOString().slice(0, 10)}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  // CSV Export for Fuel Claims
+  const exportClaimsCSV = () => {
+    if (fuelClaims.length === 0) {
+      alert(t.alertNoLogsExport);
+      return;
+    }
+
+    const headers = ['Date', 'Status', 'Claimed Date', 'Station', 'Voucher No', 'Car No', 'Fuel Type', 'Liters', 'Rate (MMK)', 'Total Amount (MMK)', 'Notes'];
+    const rows = filteredClaims.map((c) => [
+      `"${c.date}"`,
+      c.status === 'Claimed' ? '"Claimed (ရပြီး)"' : '"Pending (မရသေး)"',
+      `"${c.claimedDate || '-'}"`,
+      `"${c.station}"`,
+      `"${c.voucherNo}"`,
+      `"${c.carNo}"`,
+      `"${c.fuelType}"`,
+      c.liters,
+      c.pricePerLiter,
+      c.amountMmk,
+      `"${c.notes || ''}"`
+    ]);
+
+    const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map((e) => e.join(','))].join('\n');
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement('a');
+    link.setAttribute('href', encodedUri);
+    link.setAttribute('download', `Fuel_Claims_Report_${new Date().toISOString().slice(0, 10)}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  const triggerPrintReport = () => {
+    window.print();
+  };
+
+  const deleteLog = (id) => {
+    if (window.confirm(t.confirmDeleteLog)) {
+      setTripLogs(tripLogs.filter((log) => log.id !== id));
+    }
+  };
+
+  // Filtered Mileage Logs
+  const filteredLogs = tripLogs.filter((log) => {
+    const matchesFilter = filterType === 'All' || log.tripType === filterType;
+    const matchesSearch =
+      log.passengerName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      log.destination.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      log.date.includes(searchQuery);
+    return matchesFilter && matchesSearch;
+  });
+
+  // Filtered Fuel Claims & Summary Totals
+  const filteredClaims = fuelClaims.filter((c) => {
+    const matchesStatus = claimFilter === 'All' || c.status === claimFilter;
+    const matchesSearch =
+      c.station.toLowerCase().includes(claimSearch.toLowerCase()) ||
+      c.voucherNo.toLowerCase().includes(claimSearch.toLowerCase()) ||
+      c.date.includes(claimSearch) ||
+      (c.notes || '').toLowerCase().includes(claimSearch.toLowerCase());
+    return matchesStatus && matchesSearch;
+  });
+
+  const pendingClaims = fuelClaims.filter((c) => c.status === 'Pending');
+  const claimedClaims = fuelClaims.filter((c) => c.status === 'Claimed');
+  const pendingTotalMmk = pendingClaims.reduce((s, c) => s + Number(c.amountMmk || 0), 0);
+  const claimedTotalMmk = claimedClaims.reduce((s, c) => s + Number(c.amountMmk || 0), 0);
+  const pendingTotalLiters = pendingClaims.reduce((s, c) => s + Number(c.liters || 0), 0);
+  const claimedTotalLiters = claimedClaims.reduce((s, c) => s + Number(c.liters || 0), 0);
+
+  // Today Totals
+  const todayDateStr = new Date().toLocaleDateString('en-GB');
+  const todayLogs = tripLogs.filter((l) => l.date === todayDateStr);
+  const todayTotalKm = todayLogs.reduce((sum, l) => sum + l.totalKm, 0);
+  const todayTotalLiters = todayLogs.reduce((sum, l) => sum + l.totalLiters, 0);
+
+  return (
+    <div className={`min-h-screen ${darkMode ? 'bg-slate-900 text-slate-100' : 'bg-slate-50 text-slate-800'} flex flex-col font-sans transition-colors duration-200`}>
+
+      {/* Top Header */}
+      <header className={`sticky top-0 z-30 px-3.5 py-3 flex items-center justify-between gap-2 border-b shadow-md ${darkMode ? 'bg-slate-800/90 border-slate-700/80 backdrop-blur' : 'bg-white/90 border-slate-200 backdrop-blur'}`}>
+        <div className="flex items-center space-x-2.5 min-w-0">
+          <div className="bg-gradient-to-tr from-amber-500 to-amber-600 p-2 rounded-xl text-white shadow-md shrink-0">
+            <Fuel className="w-5 h-5" />
+          </div>
+          <div className="min-w-0">
+            <h1 className="font-bold text-sm sm:text-base leading-tight bg-gradient-to-r from-amber-400 to-indigo-400 bg-clip-text text-transparent truncate">
+              Yangon DriveTrack
+            </h1>
+            <p className="text-[10px] opacity-70 truncate">{t.appSubtitle}</p>
+          </div>
+        </div>
+
+        <div className="flex items-center space-x-1.5 shrink-0">
+          {/* MM / EN Language Toggle */}
+          <button
+            type="button"
+            onClick={() => setLang(lang === 'mm' ? 'en' : 'mm')}
+            aria-label="Toggle Language"
+            className={`px-2 py-1.5 rounded-xl border text-[11px] font-bold flex items-center gap-1 transition ${darkMode
+                ? 'bg-indigo-500/15 border-indigo-500/40 text-indigo-300 hover:bg-indigo-500/25'
+                : 'bg-indigo-50 border-indigo-200 text-indigo-700 hover:bg-indigo-100'
+              }`}
+          >
+            <Languages className="w-3.5 h-3.5" />
+            <span>{lang === 'mm' ? 'EN' : 'MM'}</span>
+          </button>
+
+          <div className={`hidden sm:block text-[11px] px-2 py-1.5 rounded-xl font-semibold border ${darkMode ? 'bg-amber-500/10 border-amber-500/30 text-amber-400' : 'bg-amber-50 border-amber-200 text-amber-700'}`}>
+            {t.rateBadge}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setDarkMode(!darkMode)}
+            className={`p-2 rounded-xl border transition ${darkMode ? 'bg-slate-700 border-slate-600 text-amber-400' : 'bg-slate-100 border-slate-300 text-slate-600'}`}
+          >
+            {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+        </div>
+      </header>
+
+      {/* Main Body */}
+      <main className="flex-1 max-w-md w-full mx-auto p-4 space-y-4 pb-24">
+
+        {/* Top 4-Tab Controls */}
+        <div className={`grid grid-cols-4 p-1 rounded-2xl border text-[11px] font-semibold print:hidden ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200 shadow-sm'}`}>
+          <button
+            type="button"
+            onClick={() => setActiveTab('tracker')}
+            className={`py-2 rounded-xl transition flex items-center justify-center gap-1 ${activeTab === 'tracker' ? 'bg-amber-600 text-white shadow-md' : 'opacity-70 hover:opacity-100'
+              }`}
+          >
+            <Play className="w-3 h-3" /> {t.tabTracker}
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('logs')}
+            className={`py-2 rounded-xl transition flex items-center justify-center gap-1 ${activeTab === 'logs' ? 'bg-amber-600 text-white shadow-md' : 'opacity-70 hover:opacity-100'
+              }`}
+          >
+            <FileText className="w-3 h-3" /> {t.tabLogs}
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('claims')}
+            className={`py-2 rounded-xl transition flex items-center justify-center gap-1 ${activeTab === 'claims' ? 'bg-amber-600 text-white shadow-md' : 'opacity-70 hover:opacity-100'
+              }`}
+          >
+            <Receipt className="w-3 h-3" /> {t.tabClaims}
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('nav')}
+            className={`py-2 rounded-xl transition flex items-center justify-center gap-1 ${activeTab === 'nav' ? 'bg-amber-600 text-white shadow-md' : 'opacity-70 hover:opacity-100'
+              }`}
+          >
+            <Navigation className="w-3 h-3" /> {t.tabNav}
+          </button>
+        </div>
+
+        {/* TAB 1: TRIP TRACKER & FUEL CALCULATOR */}
+        {activeTab === 'tracker' && (
+          <div className="space-y-4">
+
+            {/* Daily Mileage Summary */}
+            <div className="grid grid-cols-2 gap-3">
+              <div className={`p-3.5 rounded-2xl border ${darkMode ? 'bg-slate-800/80 border-slate-700' : 'bg-white border-slate-200 shadow-sm'}`}>
+                <p className="text-[11px] opacity-70 font-medium flex items-center gap-1">
+                  <Compass className="w-3.5 h-3.5 text-indigo-400" /> {t.todayDistance}
+                </p>
+                <p className="text-xl font-bold mt-1">
+                  {todayTotalKm.toFixed(1)} <span className="text-xs font-normal opacity-70">{t.kmUnit}</span>
+                </p>
+              </div>
+              <div className={`p-3.5 rounded-2xl border ${darkMode ? 'bg-slate-800/80 border-slate-700' : 'bg-white border-slate-200 shadow-sm'}`}>
+                <p className="text-[11px] opacity-70 font-medium flex items-center gap-1">
+                  <Fuel className="w-3.5 h-3.5 text-amber-400" /> {t.todayFuel}
+                </p>
+                <p className="text-xl font-bold mt-1 text-amber-500">
+                  {todayTotalLiters.toFixed(2)} <span className="text-xs font-normal opacity-70 text-slate-400">{t.litersUnit}</span>
+                </p>
+              </div>
+            </div>
+
+            {/* GPS Location Bar */}
+            <div className={`px-3.5 py-2.5 rounded-xl border flex items-center justify-between gap-2 text-xs ${darkMode ? 'bg-slate-800/60 border-slate-700/80' : 'bg-indigo-50/60 border-indigo-100 text-indigo-900'}`}>
+              <div className="flex items-center space-x-2 min-w-0">
+                <MapPin className="w-4 h-4 text-rose-500 shrink-0" />
+                <div className="truncate">
+                  <span className="font-semibold">{getNearestTownship(currentCoords.lat, currentCoords.lng)}</span>
+                  <span className="opacity-70 font-mono text-[11px] ml-1.5">
+                    ({currentCoords.lat.toFixed(4)}, {currentCoords.lng.toFixed(4)})
+                  </span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={fetchLiveGPS}
+                disabled={isLocating}
+                className="text-[11px] text-indigo-400 hover:underline flex items-center gap-1 shrink-0 font-medium"
+              >
+                <Crosshair className={`w-3 h-3 ${isLocating ? 'animate-spin' : ''}`} />
+                {isLocating ? t.locating : t.refreshGps}
+              </button>
+            </div>
+
+            {/* Main Trip Card */}
+            <div className={`rounded-2xl border p-4 shadow-xl space-y-4 ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
+              <div className="flex items-center justify-between border-b pb-3 border-slate-700/50">
+                <div className="flex items-center space-x-2">
+                  <div className={`w-3 h-3 rounded-full ${isTripActive ? 'bg-amber-500 animate-pulse' : 'bg-slate-400'}`} />
+                  <h2 className="font-semibold text-sm">
+                    {isTripActive ? t.activeTrip : t.startNewTrip}
+                  </h2>
+                </div>
+                {isTripActive && (
+                  <span className="text-[10px] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-full font-mono">
+                    {t.loggingActive}
+                  </span>
+                )}
+              </div>
+
+              {!isTripActive ? (
+                <div className="space-y-3.5">
+                  <div>
+                    <label className="block text-xs font-medium mb-1">
+                      {t.startKmLabel} <span className="text-rose-400">*</span>
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="number"
+                        placeholder={t.startKmPlaceholder}
+                        value={startKm}
+                        onChange={(e) => setStartKm(e.target.value)}
+                        className={`w-full rounded-xl px-3.5 py-2.5 font-mono text-lg border focus:outline-none focus:border-amber-500 ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                      />
+                      <span className="absolute right-3 top-3 text-xs opacity-50">KM</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium mb-1">{t.routeCategory}</label>
+                    <select
+                      value={tripType}
+                      onChange={(e) => handleTripTypeChange(e.target.value)}
+                      className={`w-full rounded-xl px-3 py-2 text-xs border focus:outline-none focus:border-amber-500 ${darkMode ? 'bg-slate-900 border-slate-700 text-slate-200' : 'bg-slate-50 border-slate-300'}`}
+                    >
+                      <option value="Home Parking to Office">Home Parking to Office</option>
+                      <option value="Office to Home Parking">Office to Home Parking</option>
+                      <option value="Home to Office">Home ➔ Office</option>
+                      <option value="Office to Client">Office ➔ Client</option>
+                      <option value="Client to Client">Client ➔ Client</option>
+                      <option value="Office to Home">Office ➔ Home</option>
+                    </select>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div>
+                      <label className="block text-xs font-medium opacity-80 mb-1">{t.salesPassenger}</label>
+                      <input
+                        type="text"
+                        placeholder={t.passengerPlaceholder}
+                        value={passengerName}
+                        onChange={(e) => setPassengerName(e.target.value)}
+                        className={`w-full rounded-xl px-3 py-2 text-xs border focus:outline-none ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium opacity-80 mb-1">{t.targetDestination}</label>
+                      <input
+                        type="text"
+                        placeholder={t.destPlaceholder}
+                        value={destination}
+                        onChange={(e) => setDestination(e.target.value)}
+                        className={`w-full rounded-xl px-3 py-2 text-xs border focus:outline-none ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleStartTrip}
+                    className="w-full bg-amber-600 hover:bg-amber-500 active:scale-[0.98] text-white py-3 rounded-xl font-bold flex items-center justify-center space-x-2 shadow-lg shadow-amber-900/20 transition text-sm"
+                  >
+                    <Play className="w-4 h-4 fill-current" />
+                    <span>{t.startTripBtn}</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  <div className={`p-3 rounded-xl border text-xs space-y-1.5 ${darkMode ? 'bg-slate-900/80 border-slate-700' : 'bg-slate-50 border-slate-200'}`}>
+                    <div className="flex justify-between opacity-80">
+                      <span>{t.tripCategoryLbl}</span>
+                      <span className="font-semibold text-amber-400">{tripType}</span>
+                    </div>
+                    <div className="flex justify-between opacity-80">
+                      <span>{t.startKmLbl}</span>
+                      <span className="font-mono font-bold text-amber-400">{startKm} KM</span>
+                    </div>
+                    <div className="flex justify-between opacity-80">
+                      <span>{t.startTimeLbl}</span>
+                      <span className="font-mono">
+                        {new Date(startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      </span>
+                    </div>
+                  </div>
+
+                  {destination && (
+                    <a
+                      href={buildGoogleMapsUrl(destination)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full bg-indigo-600 hover:bg-indigo-500 text-white py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 shadow transition"
+                    >
+                      <Navigation className="w-3.5 h-3.5" /> {t.openGoogleMapsForDest} ({destination}) <ExternalLink className="w-3 h-3 opacity-70" />
+                    </a>
+                  )}
+
+                  <div className="space-y-3">
+                    <div>
+                      <label className="block text-xs font-medium mb-1">
+                        {t.endKmLabel} <span className="text-rose-400">*</span>
+                      </label>
+                      <input
+                        type="number"
+                        placeholder={`${t.endKmPlaceholder} ${startKm}`}
+                        value={endKm}
+                        onChange={(e) => setEndKm(e.target.value)}
+                        className={`w-full rounded-xl px-3.5 py-2.5 font-mono text-lg border focus:outline-none focus:border-amber-500 ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                      />
+                    </div>
+
+                    {endKm && Number(endKm) > Number(startKm) && (
+                      <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex justify-between items-center text-xs">
+                        <div>
+                          <p className="opacity-70">{t.distanceTravelled}</p>
+                          <p className="font-bold text-sm">{(Number(endKm) - Number(startKm)).toFixed(2)} KM</p>
+                        </div>
+                        <div className="text-right">
+                          <p className="opacity-70">{t.fuelConsumed}</p>
+                          <p className="font-bold text-sm text-amber-400">
+                            {((Number(endKm) - Number(startKm)) / KM_PER_LITER).toFixed(2)} {t.litersUnit}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-2 gap-2">
+                      <div>
+                        <label className="block text-xs font-medium opacity-80 mb-1">{t.salesPassenger} *</label>
+                        <input
+                          type="text"
+                          placeholder={t.passengerPlaceholder}
+                          value={passengerName}
+                          onChange={(e) => setPassengerName(e.target.value)}
+                          className={`w-full rounded-xl px-3 py-2 text-xs border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-medium opacity-80 mb-1">{t.purposeLabel}</label>
+                        <input
+                          type="text"
+                          placeholder={t.purposePlaceholder}
+                          value={purpose}
+                          onChange={(e) => setPurpose(e.target.value)}
+                          className={`w-full rounded-xl px-3 py-2 text-xs border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Touchscreen Digital Signature Pad */}
+                    <div className="space-y-1">
+                      <div className="flex justify-between items-center">
+                        <label className="text-xs font-medium flex items-center gap-1">
+                          <PenTool className="w-3.5 h-3.5 text-amber-400" /> {t.signatureLabel} *
+                        </label>
+                        <button
+                          type="button"
+                          onClick={clearSignature}
+                          className="text-[11px] text-rose-400 hover:underline flex items-center gap-0.5"
+                        >
+                          <RotateCcw className="w-3 h-3" /> {t.clearBtn}
+                        </button>
+                      </div>
+
+                      <div className="border border-slate-400/50 rounded-xl bg-white overflow-hidden touch-none relative">
+                        <canvas
+                          ref={canvasRef}
+                          width={320}
+                          height={110}
+                          onMouseDown={startDrawing}
+                          onMouseMove={draw}
+                          onMouseUp={stopDrawing}
+                          onTouchStart={startDrawing}
+                          onTouchMove={draw}
+                          onTouchEnd={stopDrawing}
+                          className="w-full h-24 cursor-crosshair block"
+                        />
+                        {!signatureData && (
+                          <div className="absolute inset-0 pointer-events-none flex items-center justify-center text-slate-400 text-xs italic">
+                            {t.signPlaceholder}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleEndTrip}
+                    className="w-full bg-rose-600 hover:bg-rose-500 active:scale-[0.98] text-white py-3 rounded-xl font-bold flex items-center justify-center space-x-2 shadow-lg shadow-rose-900/20 transition text-sm"
+                  >
+                    <Square className="w-4 h-4 fill-current" />
+                    <span>{t.endTripBtn}</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 2: MILEAGE & FUEL LOGS */}
+        {activeTab === 'logs' && (
+          <div className="space-y-4">
+
+            <div className={`p-3 rounded-2xl border space-y-2.5 print:hidden ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
+              <div className="flex items-center gap-2">
+                <div className="relative flex-1">
+                  <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 opacity-50" />
+                  <input
+                    type="text"
+                    placeholder={t.searchKmPlaceholder}
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className={`w-full pl-8 pr-3 py-1.5 rounded-xl text-xs border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={exportCSV}
+                  className="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 shadow"
+                >
+                  <Download className="w-3.5 h-3.5" /> CSV
+                </button>
+                <button
+                  type="button"
+                  onClick={triggerPrintReport}
+                  className="bg-amber-600 hover:bg-amber-500 text-white px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 shadow"
+                >
+                  <Printer className="w-3.5 h-3.5" /> PDF
+                </button>
+              </div>
+
+              <div className="flex gap-1.5 overflow-x-auto pb-1 text-[11px] scrollbar-none">
+                {['All', 'Home Parking to Office', 'Office to Home Parking', 'Office to Client', 'Home to Office', 'Client to Client', 'Office to Home'].map((cat) => (
+                  <button
+                    type="button"
+                    key={cat}
+                    onClick={() => setFilterType(cat)}
+                    className={`px-2.5 py-1 rounded-lg whitespace-nowrap transition ${filterType === cat
+                        ? 'bg-amber-600 text-white font-semibold'
+                        : darkMode ? 'bg-slate-700 text-slate-300' : 'bg-slate-100 text-slate-600'
+                      }`}
+                  >
+                    {cat === 'All' ? t.filterAll : cat}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="hidden print:block text-black p-4 space-y-2">
+              <h1 className="text-xl font-bold">Yangon DriveTrack - Official Mileage & Fuel Report</h1>
+              <p className="text-xs">Standard Conversion: 8.0 KM per 1 Liter</p>
+              <p className="text-xs">Generated: {new Date().toLocaleDateString('en-GB')}</p>
+              <div className="border-b border-black pb-2" />
+            </div>
+
+            {filteredLogs.length === 0 ? (
+              <div className={`text-center py-12 rounded-2xl border space-y-2 ${darkMode ? 'bg-slate-800/40 border-slate-800' : 'bg-slate-100 border-slate-200'}`}>
+                <FileText className="w-10 h-10 mx-auto opacity-40" />
+                <p className="text-sm opacity-70">{t.noKmLogs}</p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {filteredLogs.map((log) => (
+                  <div key={log.id} className={`p-4 rounded-2xl border space-y-3 shadow-md ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
+                    <div className="flex justify-between items-start border-b pb-2.5 border-slate-700/40">
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-mono opacity-60">{log.date}</span>
+                          <span className="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full font-medium border border-amber-500/20">
+                            {log.tripType}
+                          </span>
+                        </div>
+                        <h3 className="font-bold text-sm mt-1">{log.destination}</h3>
+                      </div>
+                      <div className="text-right">
+                        <span className="text-amber-500 font-bold text-sm block">
+                          {log.totalLiters} {t.litersUnit}
+                        </span>
+                        <span className="text-[11px] opacity-70 font-mono">
+                          {log.totalKm} KM ({log.startKm} ➔ {log.endKm})
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 text-xs opacity-90">
+                      <div>
+                        <span className="opacity-50 block text-[10px]">{t.passengerCap}</span>
+                        <span className="font-medium text-indigo-400">{log.passengerName}</span>
+                      </div>
+                      <div>
+                        <span className="opacity-50 block text-[10px]">{t.purposeCap}</span>
+                        <span>{log.purpose}</span>
+                      </div>
+                    </div>
+
+                    <div className="text-[11px] opacity-70 space-y-0.5">
+                      <p className="truncate">📍 <span className="font-medium">{t.fromLbl}</span> {log.startLocation}</p>
+                      <p className="truncate">🏁 <span className="font-medium">{t.toLbl}</span> {log.endLocation}</p>
+                    </div>
+
+                    {log.signature && (
+                      <div className="bg-white rounded-lg p-2 flex items-center justify-between border border-slate-300">
+                        <span className="text-[10px] text-slate-700 font-semibold">{t.memberSig}</span>
+                        <img src={log.signature} alt="Signature" className="h-8 object-contain" />
+                      </div>
+                    )}
+
+                    <div className="flex justify-between items-center pt-1 print:hidden">
+                      <a
+                        href={buildGoogleMapsUrl(log.destination)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs text-indigo-400 hover:underline flex items-center gap-1"
+                      >
+                        <Navigation className="w-3 h-3" /> {t.openGoogleMaps}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => deleteLog(log.id)}
+                        className="text-xs text-rose-400 hover:text-rose-300 flex items-center gap-1 opacity-70 hover:opacity-100"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" /> {t.deleteBtn}
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* TAB 3: FUEL CLAIMS */}
+        {activeTab === 'claims' && (
+          <div className="space-y-4">
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className={`p-3.5 rounded-2xl border ${darkMode ? 'bg-amber-500/10 border-amber-500/30' : 'bg-amber-50 border-amber-200'}`}>
+                <p className="text-[11px] font-semibold text-amber-400 flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5" /> {t.pendingTitle}
+                </p>
+                <p className="text-lg font-bold mt-1 text-amber-400">
+                  {pendingTotalMmk.toLocaleString()} <span className="text-[11px] font-normal">MMK</span>
+                </p>
+                <p className="text-[11px] opacity-75 mt-0.5">
+                  {pendingClaims.length} {t.vouchersUnit} • {pendingTotalLiters.toFixed(2)} L
+                </p>
+              </div>
+
+              <div className={`p-3.5 rounded-2xl border ${darkMode ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-emerald-50 border-emerald-200'}`}>
+                <p className="text-[11px] font-semibold text-emerald-400 flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5" /> {t.claimedTitle}
+                </p>
+                <p className="text-lg font-bold mt-1 text-emerald-400">
+                  {claimedTotalMmk.toLocaleString()} <span className="text-[11px] font-normal">MMK</span>
+                </p>
+                <p className="text-[11px] opacity-75 mt-0.5">
+                  {claimedClaims.length} {t.vouchersUnit} • {claimedTotalLiters.toFixed(2)} L
+                </p>
+              </div>
+            </div>
+
+            <form
+              onSubmit={handleAddFuelClaim}
+              className={`p-4 rounded-2xl border space-y-3 shadow-lg print:hidden ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}
+            >
+              <div className="flex items-center justify-between border-b pb-2.5 border-slate-700/50">
+                <h2 className="font-bold text-sm flex items-center gap-1.5">
+                  <Receipt className="w-4 h-4 text-amber-400" /> {t.addClaimTitle}
+                </h2>
+                <span className="text-[10px] opacity-60">{t.photoVoucherBadge}</span>
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium mb-1.5">
+                  {t.receiptPhotoLbl}
+                </label>
+                <label
+                  className={`w-full border-2 border-dashed rounded-xl p-3 flex flex-col items-center justify-center cursor-pointer transition ${darkMode
+                      ? 'border-slate-600 bg-slate-900/70 hover:border-amber-500'
+                      : 'border-slate-300 bg-slate-50 hover:border-amber-500'
+                    }`}
+                >
+                  {claimForm.receiptImage ? (
+                    <div className="w-full space-y-2">
+                      <img
+                        src={claimForm.receiptImage}
+                        alt="Receipt preview"
+                        className="max-h-40 mx-auto rounded-lg object-contain"
+                      />
+                      <p className="text-[11px] text-center text-amber-400 font-medium">
+                        {t.changePhotoText}
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-2 text-xs opacity-75 py-2">
+                      <Camera className="w-4 h-4 text-amber-400" />
+                      <span>{t.pickPhotoText}</span>
+                    </div>
+                  )}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    capture="environment"
+                    onChange={handleReceiptImageChange}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block text-xs font-medium opacity-80 mb-1">{t.stationLbl}</label>
+                  <input
+                    type="text"
+                    placeholder={t.stationPlaceholder}
+                    value={claimForm.station}
+                    onChange={(e) => handleClaimFieldChange('station', e.target.value)}
+                    className={`w-full rounded-xl px-3 py-2 text-xs border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium opacity-80 mb-1">{t.dateLbl}</label>
+                  <input
+                    type="text"
+                    placeholder="DD/MM/YYYY"
+                    value={claimForm.date}
+                    onChange={(e) => handleClaimFieldChange('date', e.target.value)}
+                    className={`w-full rounded-xl px-3 py-2 text-xs border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block text-xs font-medium opacity-80 mb-1">{t.voucherLbl}</label>
+                  <input
+                    type="text"
+                    placeholder={t.voucherPlaceholder}
+                    value={claimForm.voucherNo}
+                    onChange={(e) => handleClaimFieldChange('voucherNo', e.target.value)}
+                    className={`w-full rounded-xl px-3 py-2 text-xs border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium opacity-80 mb-1">{t.fuelAndCarLbl}</label>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <select
+                      value={claimForm.fuelType}
+                      onChange={(e) => handleClaimFieldChange('fuelType', e.target.value)}
+                      className={`rounded-xl px-2 py-2 text-xs border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                    >
+                      <option value="95 Ron">95 Ron</option>
+                      <option value="92 Ron">92 Ron</option>
+                      <option value="Diesel">Diesel</option>
+                      <option value="Premium Diesel">P.Diesel</option>
+                    </select>
+                    <input
+                      type="text"
+                      placeholder="1Q/1669"
+                      value={claimForm.carNo}
+                      onChange={(e) => handleClaimFieldChange('carNo', e.target.value)}
+                      className={`rounded-xl px-2 py-2 text-xs border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2">
+                <div>
+                  <label className="block text-xs font-medium opacity-80 mb-1">{t.litersLbl}</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    placeholder="36.40"
+                    value={claimForm.liters}
+                    onChange={(e) => handleClaimFieldChange('liters', e.target.value)}
+                    className={`w-full rounded-xl px-2.5 py-2 text-xs font-mono border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium opacity-80 mb-1">{t.pricePerLiterLbl}</label>
+                  <input
+                    type="number"
+                    placeholder="1700"
+                    value={claimForm.pricePerLiter}
+                    onChange={(e) => handleClaimFieldChange('pricePerLiter', e.target.value)}
+                    className={`w-full rounded-xl px-2.5 py-2 text-xs font-mono border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium mb-1">
+                    {t.totalMmkLbl} <span className="text-rose-400">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    placeholder="61880"
+                    value={claimForm.amountMmk}
+                    onChange={(e) => handleClaimFieldChange('amountMmk', e.target.value)}
+                    className={`w-full rounded-xl px-2.5 py-2 text-xs font-mono font-bold border ${darkMode ? 'bg-slate-900 border-slate-700 text-amber-400' : 'bg-slate-50 border-slate-300'}`}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block text-xs font-medium opacity-80 mb-1">{t.claimStatusLbl}</label>
+                  <select
+                    value={claimForm.status}
+                    onChange={(e) => handleClaimFieldChange('status', e.target.value)}
+                    className={`w-full rounded-xl px-3 py-2 text-xs border font-semibold ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                  >
+                    <option value="Pending">{t.statusPendingOpt}</option>
+                    <option value="Claimed">{t.statusClaimedOpt}</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-medium opacity-80 mb-1">{t.notesLbl}</label>
+                  <input
+                    type="text"
+                    placeholder={t.notesPlaceholder}
+                    value={claimForm.notes}
+                    onChange={(e) => handleClaimFieldChange('notes', e.target.value)}
+                    className={`w-full rounded-xl px-3 py-2 text-xs border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full bg-amber-600 hover:bg-amber-500 text-white py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow transition"
+              >
+                <Plus className="w-4 h-4" /> {t.saveClaimBtn}
+              </button>
+            </form>
+
+            <div className={`p-3 rounded-2xl border space-y-2.5 print:hidden ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
+              <div className="flex items-center gap-2">
+                <div className="relative flex-1">
+                  <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 opacity-50" />
+                  <input
+                    type="text"
+                    placeholder={t.searchClaimPlaceholder}
+                    value={claimSearch}
+                    onChange={(e) => setClaimSearch(e.target.value)}
+                    className={`w-full pl-8 pr-3 py-1.5 rounded-xl text-xs border ${darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'}`}
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={exportClaimsCSV}
+                  className="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 shadow"
+                >
+                  <Download className="w-3.5 h-3.5" /> CSV
+                </button>
+                <button
+                  type="button"
+                  onClick={triggerPrintReport}
+                  className="bg-amber-600 hover:bg-amber-500 text-white px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 shadow"
+                >
+                  <Printer className="w-3.5 h-3.5" /> PDF
+                </button>
+              </div>
+
+              <div className="grid grid-cols-3 gap-1.5 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setClaimFilter('All')}
+                  className={`py-1.5 rounded-lg font-semibold transition ${claimFilter === 'All'
+                      ? 'bg-amber-600 text-white'
+                      : darkMode ? 'bg-slate-700 text-slate-300' : 'bg-slate-100 text-slate-600'
+                    }`}
+                >
+                  {t.filterAll} ({fuelClaims.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setClaimFilter('Pending')}
+                  className={`py-1.5 rounded-lg font-semibold transition ${claimFilter === 'Pending'
+                      ? 'bg-amber-600 text-white'
+                      : darkMode ? 'bg-slate-700 text-amber-300' : 'bg-amber-50 text-amber-700'
+                    }`}
+                >
+                  {t.filterPending} ({pendingClaims.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setClaimFilter('Claimed')}
+                  className={`py-1.5 rounded-lg font-semibold transition ${claimFilter === 'Claimed'
+                      ? 'bg-emerald-600 text-white'
+                      : darkMode ? 'bg-slate-700 text-emerald-300' : 'bg-emerald-50 text-emerald-700'
+                    }`}
+                >
+                  {t.filterClaimed} ({claimedClaims.length})
+                </button>
+              </div>
+            </div>
+
+            <div className="hidden print:block text-black p-4 space-y-1">
+              <h1 className="text-xl font-bold">Yangon DriveTrack - Fuel Reimbursement Report</h1>
+              <p className="text-xs">
+                Pending: {pendingTotalMmk.toLocaleString()} MMK ({pendingClaims.length}) | Claimed: {claimedTotalMmk.toLocaleString()} MMK ({claimedClaims.length})
+              </p>
+              <div className="border-b border-black pb-2" />
+            </div>
+
+            {filteredClaims.length === 0 ? (
+              <div className={`text-center py-10 rounded-2xl border space-y-2 ${darkMode ? 'bg-slate-800/40 border-slate-800' : 'bg-slate-100 border-slate-200'}`}>
+                <Receipt className="w-9 h-9 mx-auto opacity-40" />
+                <p className="text-xs opacity-70">{t.noClaims}</p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {filteredClaims.map((claim) => {
+                  const isClaimed = claim.status === 'Claimed';
+                  return (
+                    <div
+                      key={claim.id}
+                      className={`p-4 rounded-2xl border space-y-3 shadow-md ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'
+                        }`}
+                    >
+                      <div className="flex justify-between items-start border-b pb-2.5 border-slate-700/40">
+                        <div>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="text-xs font-mono opacity-65">{claim.date}</span>
+                            <span
+                              className={`text-[10px] px-2 py-0.5 rounded-full font-bold border ${isClaimed
+                                  ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
+                                  : 'bg-amber-500/15 text-amber-400 border-amber-500/30'
+                                }`}
+                            >
+                              {isClaimed ? t.badgeClaimed : t.badgePending}
+                            </span>
+                          </div>
+                          <h3 className="font-bold text-sm mt-1">{claim.station}</h3>
+                          <p className="text-[11px] opacity-65 font-mono">
+                            {claim.voucherNo} • {claim.carNo}
+                          </p>
+                        </div>
+
+                        <div className="text-right">
+                          <span className="text-base font-bold text-amber-400 block">
+                            {Number(claim.amountMmk).toLocaleString()} MMK
+                          </span>
+                          <span className="text-[11px] opacity-70 font-mono">
+                            {claim.liters ? `${claim.liters} L` : ''} ({claim.fuelType})
+                          </span>
+                        </div>
+                      </div>
+
+                      {claim.notes && (
+                        <p className="text-xs opacity-80">📝 {claim.notes}</p>
+                      )}
+
+                      {isClaimed && claim.claimedDate && (
+                        <p className="text-[11px] text-emerald-400">
+                          {t.claimedDateLbl} {claim.claimedDate}
+                        </p>
+                      )}
+
+                      {claim.receiptImage && (
+                        <div>
+                          <img
+                            src={claim.receiptImage}
+                            alt="Voucher Receipt"
+                            onClick={() => setPreviewReceipt(claim.receiptImage)}
+                            className="w-full max-h-40 object-cover rounded-xl border border-slate-700/50 cursor-pointer"
+                          />
+                        </div>
+                      )}
+
+                      <div className="flex justify-between items-center pt-1 gap-2 print:hidden">
+                        <button
+                          type="button"
+                          onClick={() => toggleClaimStatus(claim.id)}
+                          className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition ${isClaimed
+                              ? 'bg-amber-600/20 text-amber-300 border border-amber-500/30 hover:bg-amber-600/30'
+                              : 'bg-emerald-600 text-white hover:bg-emerald-500 shadow'
+                            }`}
+                        >
+                          {isClaimed ? (
+                            <>
+                              <Clock className="w-3.5 h-3.5" /> {t.markAsPending}
+                            </>
+                          ) : (
+                            <>
+                              <CheckCircle2 className="w-3.5 h-3.5" /> {t.markAsClaimed}
+                            </>
+                          )}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => deleteClaim(claim.id)}
+                          className="text-xs text-rose-400 hover:text-rose-300 flex items-center gap-1 opacity-75 hover:opacity-100"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" /> {t.deleteBtn}
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* TAB 4: GOOGLE MAPS ONLY NAVIGATION */}
+        {activeTab === 'nav' && (
+          <div className="space-y-4">
+
+            <div className={`p-4 rounded-2xl border space-y-3 shadow-lg ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
+              <div className="flex justify-between items-center text-xs">
+                <span className="font-bold flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4 text-amber-400" /> {t.currentGpsOrigin}
+                </span>
+                <button
+                  type="button"
+                  onClick={fetchLiveGPS}
+                  disabled={isLocating}
+                  className="text-[11px] text-indigo-400 hover:underline flex items-center gap-1 font-medium"
+                >
+                  <Crosshair className={`w-3 h-3 ${isLocating ? 'animate-spin' : ''}`} />
+                  {isLocating ? t.locating : t.refreshGps}
+                </button>
+              </div>
+
+              <div className="w-full h-52 rounded-xl overflow-hidden border border-slate-700/60 bg-slate-900">
+                <iframe
+                  title="Current GPS Google Map"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  src={`https://maps.google.com/maps?q=${currentCoords.lat},${currentCoords.lng}&z=15&output=embed`}
+                />
+              </div>
+
+              <div className={`p-3 rounded-xl border text-xs font-mono ${darkMode ? 'bg-slate-900 border-slate-700 text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-700'}`}>
+                <p className="font-sans font-semibold">{getNearestTownship(currentCoords.lat, currentCoords.lng)}</p>
+                <p className="text-[11px] opacity-75 mt-1">
+                  Lat: {currentCoords.lat.toFixed(6)}, Lng: {currentCoords.lng.toFixed(6)}
+                </p>
+                {gpsError && <p className="text-[11px] text-amber-400 mt-1 font-sans">{gpsError}</p>}
+              </div>
+
+              <a
+                href={buildGoogleMapsUrl('')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full bg-indigo-600 hover:bg-indigo-500 text-white py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow transition"
+              >
+                <MapPin className="w-4 h-4" /> {t.openCurrentInMaps} <ExternalLink className="w-3.5 h-3.5 opacity-75" />
+              </a>
+            </div>
+
+            <div className={`p-4 rounded-2xl border space-y-3 ${darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200 shadow-sm'}`}>
+              <div className="flex items-center justify-between">
+                <h3 className="font-bold text-xs flex items-center gap-1.5 text-amber-400">
+                  <Compass className="w-4 h-4" /> {t.customRouteTitle}
+                </h3>
+                <span className="text-[10px] opacity-60">{t.drivingMode}</span>
+              </div>
+
+              <div className="space-y-2">
+                <input
+                  type="text"
+                  placeholder={t.customDestPlaceholder}
+                  value={navDestinationInput}
+                  onChange={(e) => setNavDestinationInput(e.target.value)}
+                  className={`w-full rounded-xl px-3.5 py-2.5 text-xs border ${darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-slate-50 border-slate-300'}`}
+                />
+
+                <a
+                  href={buildGoogleMapsUrl(navDestinationInput)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-amber-900/20 transition"
+                >
+                  <Navigation className="w-4 h-4 fill-current" /> {t.startGoogleMapsNav} <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+                </a>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <h3 className="text-xs font-semibold opacity-70 px-1">{t.presetsTitle}</h3>
+              <div className="grid grid-cols-1 gap-2">
+                {yangonLocations.map((loc, idx) => (
+                  <div
+                    key={idx}
+                    className={`p-3 rounded-xl border flex items-center justify-between transition ${darkMode ? 'bg-slate-800/80 border-slate-700/80 hover:bg-slate-700' : 'bg-white border-slate-200 hover:bg-slate-50 shadow-sm'}`}
+                  >
+                    <div className="flex items-center space-x-3">
+                      <div className="p-2 bg-amber-500/10 text-amber-400 rounded-lg">
+                        <MapPin className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-semibold">{loc.name}</p>
+                        <p className="text-[10px] opacity-60">{loc.address}</p>
+                      </div>
+                    </div>
+
+                    <a
+                      href={buildGoogleMapsUrl(loc.query)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-amber-600 hover:bg-amber-500 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold shadow flex items-center gap-1 transition shrink-0"
+                    >
+                      <Navigation className="w-3 h-3 fill-current" /> Google Maps
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
+        )}
+
+      </main>
+
+      {/* Fullscreen Receipt Lightbox Modal */}
+      {previewReceipt && (
+        <div
+          onClick={() => setPreviewReceipt(null)}
+          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"
+        >
+          <div className="max-w-md w-full space-y-2 text-center">
+            <img
+              src={previewReceipt}
+              alt="Full Receipt"
+              className="w-full max-h-[80vh] object-contain rounded-xl border border-slate-700"
+            />
+            <p className="text-xs text-slate-300">{t.closePreview}</p>
+          </div>
+        </div>
+      )}
+
+      {/* Bottom Sticky Navigation */}
+      <footer className={`fixed bottom-0 left-0 right-0 py-2.5 px-4 border-t z-40 max-w-md mx-auto backdrop-blur-md print:hidden ${darkMode ? 'bg-slate-900/95 border-slate-800' : 'bg-white/95 border-slate-200'}`}>
+        <div className="flex justify-around items-center">
+          <button
+            type="button"
+            onClick={() => setActiveTab('tracker')}
+            className={`flex flex-col items-center space-y-1 text-[11px] ${activeTab === 'tracker' ? 'text-amber-400 font-bold' : 'opacity-55'}`}
+          >
+            <Car className="w-5 h-5" />
+            <span>{t.bottomDrive}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('logs')}
+            className={`flex flex-col items-center space-y-1 text-[11px] ${activeTab === 'logs' ? 'text-amber-400 font-bold' : 'opacity-55'}`}
+          >
+            <FileText className="w-5 h-5" />
+            <span>{t.bottomKm}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('claims')}
+            className={`flex flex-col items-center space-y-1 text-[11px] ${activeTab === 'claims' ? 'text-amber-400 font-bold' : 'opacity-55'}`}
+          >
+            <Receipt className="w-5 h-5" />
+            <span>{t.bottomClaims}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('nav')}
+            className={`flex flex-col items-center space-y-1 text-[11px] ${activeTab === 'nav' ? 'text-amber-400 font-bold' : 'opacity-55'}`}
+          >
+            <Navigation className="w-5 h-5" />
+            <span>{t.bottomMaps}</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  );
+}
