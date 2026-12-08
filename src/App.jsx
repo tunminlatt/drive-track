@@ -31,21 +31,45 @@ import {
   X,
   CheckCheck,
   Calendar,
-  Scale
+  Scale,
+  Share2,
+  Copy,
+  Check,
+  Eye,
+  BarChart3
 } from 'lucide-react';
+
+// Custom Maersk-inspired 7-Pointed Star Emblem SVG
+const MaerskStarLogo = ({ className = 'w-6 h-6' }) => (
+  <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+    <rect width="64" height="64" rx="14" fill="#42B0D5" />
+    <g transform="translate(32,32)" fill="#FFFFFF">
+      {[0, 51.43, 102.86, 154.29, 205.71, 257.14, 308.57].map((angle, idx) => (
+        <polygon
+          key={idx}
+          points="0,-22 3.4,-6.2 0,-3.5 -3.4,-6.2"
+          transform={`rotate(${angle})`}
+        />
+      ))}
+      <circle cx="0" cy="0" r="3.2" fill="#42B0D5" />
+    </g>
+  </svg>
+);
 
 const TRANSLATIONS = {
   mm: {
-    appSubtitle: '၈ ကီလိုမီတာ = ၁ လီတာ • Google Maps • ဆီဖိုးတောင်း',
-    rateBadge: '၈ ကီလို = ၁ လီတာ',
+    appName: 'Maersk Drive Track',
+    appSubtitle: '၈ ကီလိုမီတာ = ၁ လီတာ • Weekly Report • ဆီဖိုးတောင်း',
     tabTracker: 'ခရီးစဉ်',
     tabLogs: 'KM မှတ်တမ်း',
+    tabWeekly: 'အပတ်ချုပ်',
     tabClaims: 'ဆီဖိုး',
     tabNav: 'မြေပုံ',
-    bottomDrive: 'ခရီးစဉ်သွင်း',
-    bottomKm: 'KM Report',
-    bottomClaims: 'ဆီဖိုးတောင်း',
-    bottomMaps: 'Google Maps',
+    bottomDrive: 'ခရီးစဉ်',
+    bottomKm: 'KM မှတ်တမ်း',
+    bottomWeekly: 'Weekly',
+    bottomClaims: 'ဆီဖိုး',
+    bottomMaps: 'မြေပုံ',
     todayDistance: 'ယနေ့ အကွာအဝေး',
     todayFuel: 'ယနေ့ ကုန်ဆီ',
     kmUnit: 'ကီလို',
@@ -84,6 +108,21 @@ const TRANSLATIONS = {
     diffFuelLbl: 'ခြားနားချက်',
     backupExportBtn: 'Backup ထုတ်မည်',
     backupImportBtn: 'Backup ပြန်သွင်းမည်',
+    weeklyReportTitle: 'အပတ်စဉ် အစီရင်ခံစာ (Weekly Report)',
+    selectWeekLbl: 'ရက်သတ္တပတ် ရွေးရန်',
+    shareLinkBtn: 'Share Link ကူးမည်',
+    linkCopiedMsg: 'Share Link ကူးယူပြီးပါပြီ! Viber / Telegram မှ ပို့နိုင်ပါပြီ',
+    shareSummaryTextBtn: 'စာသားဖြင့် Share မည်',
+    previewSharedBtn: 'သူများမြင်ရမည့်ပုံ ကြည့်ရန်',
+    sharedBannerTitle: 'Maersk Drive Track — မျှဝေထားသော အပတ်စဉ် အစီရင်ခံစာ (Read-Only)',
+    exitSharedBtn: 'မိမိ App သို့ ပြန်သွားမည်',
+    weeklyTripsCount: 'စုစုပေါင်း ခရီးစဉ်',
+    weeklyTotalKm: 'အပတ်စဉ် စုစုပေါင်း KM',
+    weeklyEstFuel: '8 km/L တွက်ဆီ',
+    weeklyClaimedAmt: 'အပတ်စဉ် ဆီဖိုးစုစုပေါင်း',
+    weeklyTripTableTitle: 'အပတ်စဉ် ခရီးစဉ် အသေးစိတ်စာရင်း',
+    weeklyClaimTableTitle: 'အပတ်စဉ် ဆီဘောက်ချာ စာရင်း',
+    noWeeklyData: 'ရွေးထားသော အပတ်အတွက် မှတ်တမ်း မရှိသေးပါ။',
     searchKmPlaceholder: 'အမည်၊ နေရာ၊ နေ့စွဲ ရှာရန်...',
     noKmLogs: 'ကီလိုမီတာ မှတ်တမ်း မရှိသေးပါ။ ခရီးစဉ်များ စတင်လိုက်ပါ။',
     fromLbl: 'စတင်ရာ:',
@@ -168,16 +207,18 @@ const TRANSLATIONS = {
     gpsUnsupportedErr: 'ဤ Browser တွင် GPS မရပါ၊ ရန်ကုန် ပုံမှန်တည်နေရာကို ပြထားသည်။'
   },
   en: {
-    appSubtitle: '8 km / L • Google Maps • Fuel Claims',
-    rateBadge: '8 km = 1 L',
+    appName: 'Maersk Drive Track',
+    appSubtitle: '8 km / L • Weekly Report • Fuel Claims',
     tabTracker: 'Tracker',
     tabLogs: 'KM Log',
+    tabWeekly: 'Weekly',
     tabClaims: 'Claims',
     tabNav: 'Maps',
-    bottomDrive: 'Drive Log',
-    bottomKm: 'KM Report',
-    bottomClaims: 'Fuel Claim',
-    bottomMaps: 'Google Maps',
+    bottomDrive: 'Drive',
+    bottomKm: 'KM Log',
+    bottomWeekly: 'Weekly',
+    bottomClaims: 'Claims',
+    bottomMaps: 'Maps',
     todayDistance: 'Today Distance',
     todayFuel: 'Today Fuel Used',
     kmUnit: 'KM',
@@ -216,6 +257,21 @@ const TRANSLATIONS = {
     diffFuelLbl: 'Variance',
     backupExportBtn: 'Export Backup',
     backupImportBtn: 'Import Backup',
+    weeklyReportTitle: 'Weekly Report',
+    selectWeekLbl: 'Select Week',
+    shareLinkBtn: 'Copy Share Link',
+    linkCopiedMsg: 'Share Link copied! Anyone with this link can view the report.',
+    shareSummaryTextBtn: 'Share Text',
+    previewSharedBtn: 'Preview Public View',
+    sharedBannerTitle: 'Maersk Drive Track — Shared Weekly Report (Read-Only)',
+    exitSharedBtn: 'Back to My App',
+    weeklyTripsCount: 'Total Trips',
+    weeklyTotalKm: 'Weekly Distance',
+    weeklyEstFuel: '8 km/L Fuel',
+    weeklyClaimedAmt: 'Weekly Fuel Cost',
+    weeklyTripTableTitle: 'Weekly Trip Breakdown',
+    weeklyClaimTableTitle: 'Weekly Fuel Vouchers',
+    noWeeklyData: 'No trips or fuel claims recorded for this week.',
     searchKmPlaceholder: 'Search passenger, destination, date...',
     noKmLogs: 'No trip logs yet. Start a trip to record mileage.',
     fromLbl: 'From:',
@@ -301,6 +357,47 @@ const TRANSLATIONS = {
   }
 };
 
+// Date & Week Helpers (DD/MM/YYYY)
+const parseGBDate = (dateStr) => {
+  if (!dateStr) return null;
+  const parts = String(dateStr).split('/');
+  if (parts.length !== 3) return null;
+  const dd = parseInt(parts[0], 10);
+  const mm = parseInt(parts[1], 10) - 1;
+  const yyyy = parseInt(parts[2].length === 2 ? `20${parts[2]}` : parts[2], 10);
+  const d = new Date(yyyy, mm, dd);
+  return isNaN(d.getTime()) ? null : d;
+};
+
+const formatGBDate = (d) => {
+  const dd = String(d.getDate()).padStart(2, '0');
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const yyyy = d.getFullYear();
+  return `${dd}/${mm}/${yyyy}`;
+};
+
+// Returns Monday YYYY-MM-DD key for any date string
+const getWeekMondayKey = (dateStrOrDate) => {
+  const d =
+    dateStrOrDate instanceof Date ? new Date(dateStrOrDate) : parseGBDate(dateStrOrDate);
+  if (!d) return '';
+  const day = d.getDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
+  const diffToMonday = day === 0 ? -6 : 1 - day;
+  d.setDate(d.getDate() + diffToMonday);
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+};
+
+const formatWeekRangeLabel = (mondayKey) => {
+  if (!mondayKey || !mondayKey.includes('-')) return mondayKey;
+  const [yyyy, mm, dd] = mondayKey.split('-').map(Number);
+  const start = new Date(yyyy, mm - 1, dd);
+  const end = new Date(yyyy, mm - 1, dd + 6);
+  return `${formatGBDate(start)} – ${formatGBDate(end)}`;
+};
+
 const extractMonthKey = (dateStr) => {
   if (!dateStr) return '';
   const parts = String(dateStr).split('/');
@@ -318,6 +415,29 @@ const formatMonthLabel = (monthKey) => {
   return `${mm}/${yyyy}`;
 };
 
+// Unicode-safe Base64 URL encoding/decoding for Shareable Report Links
+const encodeSharedPayload = (obj) => {
+  const json = JSON.stringify(obj);
+  const bytes = new TextEncoder().encode(json);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) {
+    bin += String.fromCharCode(bytes[i]);
+  }
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+};
+
+const decodeSharedPayload = (encoded) => {
+  let b64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+  while (b64.length % 4) b64 += '=';
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) {
+    bytes[i] = bin.charCodeAt(i);
+  }
+  const json = new TextDecoder().decode(bytes);
+  return JSON.parse(json);
+};
+
 export default function App() {
   const [lang, setLang] = useState(() => {
     const savedLang = localStorage.getItem('ygn_drivetrack_lang');
@@ -329,6 +449,10 @@ export default function App() {
     localStorage.setItem('ygn_drivetrack_lang', lang);
   }, [lang]);
 
+  // Shared Read-Only Report State (when opened via #report=...)
+  const [sharedReportData, setSharedReportData] = useState(null);
+  const [linkCopied, setLinkCopied] = useState(false);
+
   const [activeTab, setActiveTab] = useState('tracker');
   const [darkMode, setDarkMode] = useState(true);
   const KM_PER_LITER = 8.0;
@@ -339,6 +463,9 @@ export default function App() {
     return `${now.getFullYear()}-${mm}`;
   })();
   const [selectedMonth, setSelectedMonth] = useState(currentMonthDefault);
+
+  const currentWeekDefault = getWeekMondayKey(new Date());
+  const [selectedWeek, setSelectedWeek] = useState(currentWeekDefault);
 
   const [isTripActive, setIsTripActive] = useState(false);
   const [startKm, setStartKm] = useState('');
@@ -398,6 +525,28 @@ export default function App() {
 
   const canvasRef = useRef(null);
   const [isDrawing, setIsDrawing] = useState(false);
+
+  // Detect shared report link from URL hash on load / hashchange
+  useEffect(() => {
+    const parseHashReport = () => {
+      try {
+        const hash = window.location.hash || '';
+        if (hash.startsWith('#report=')) {
+          const encoded = hash.slice('#report='.length);
+          const decoded = decodeSharedPayload(encoded);
+          if (decoded && Array.isArray(decoded.logs)) {
+            setSharedReportData(decoded);
+          }
+        }
+      } catch (err) {
+        console.error('Invalid shared report link:', err);
+      }
+    };
+
+    parseHashReport();
+    window.addEventListener('hashchange', parseHashReport);
+    return () => window.removeEventListener('hashchange', parseHashReport);
+  }, []);
 
   const yangonTownships = [
     { name: 'Hlaing Township', lat: 16.842, lng: 96.125 },
@@ -883,7 +1032,11 @@ export default function App() {
   "totalAmount": number or null,
   "vehicleNo": string or null
 }
-Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or currency symbols.`;
+Rules:
+- "liters" is the volume of fuel dispensed in Liters (e.g. 17, 12.5, 36.40) — usually a smaller number near "L", "Litre", "Liter", "Vol".
+- "pricePerLiter" is the unit price per 1 liter in MMK (e.g. 2400, 3640) — usually a larger integer in thousands of MMK near "Rate", "Price/L", "Unit Price".
+- NEVER swap "liters" and "pricePerLiter".
+- Return pure numbers without commas or currency symbols.`;
 
       const rawResponse = await window.puter.ai.chat(prompt, dataUrl, {
         model: 'gemini-2.5-flash'
@@ -903,17 +1056,44 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
       const matchedFuel = normalizeFuelType(parsed.fuelType);
       const formattedDate = normalizeDateStr(parsed.date);
 
+      let litersNum =
+        parsed.liters !== null && parsed.liters !== undefined && !isNaN(Number(parsed.liters))
+          ? Number(parsed.liters)
+          : null;
+      let priceNum =
+        parsed.pricePerLiter !== null &&
+        parsed.pricePerLiter !== undefined &&
+        !isNaN(Number(parsed.pricePerLiter))
+          ? Number(parsed.pricePerLiter)
+          : null;
+      const totalNum =
+        parsed.totalAmount !== null &&
+        parsed.totalAmount !== undefined &&
+        !isNaN(Number(parsed.totalAmount))
+          ? Number(parsed.totalAmount)
+          : null;
+
+      // Guard against swapped liters & pricePerLiter (e.g. 17 L * 3640 MMK = 61880 MMK)
+      if (litersNum !== null && priceNum !== null) {
+        if (totalNum && totalNum > 0) {
+          const directDiff = Math.abs(litersNum * priceNum - totalNum);
+          if (directDiff > totalNum * 0.05 && litersNum > priceNum && priceNum < 500) {
+            const temp = litersNum;
+            litersNum = priceNum;
+            priceNum = temp;
+          }
+        } else if (litersNum >= 500 && priceNum > 0 && priceNum < 250) {
+          const temp = litersNum;
+          litersNum = priceNum;
+          priceNum = temp;
+        }
+      }
+
       setClaimForm((prev) => {
-        const litersVal =
-          parsed.liters !== null && parsed.liters !== undefined ? String(parsed.liters) : prev.liters;
-        const priceVal =
-          parsed.pricePerLiter !== null && parsed.pricePerLiter !== undefined
-            ? String(parsed.pricePerLiter)
-            : prev.pricePerLiter;
+        const litersVal = litersNum !== null ? String(litersNum) : prev.liters;
+        const priceVal = priceNum !== null ? String(priceNum) : prev.pricePerLiter;
         let totalVal =
-          parsed.totalAmount !== null && parsed.totalAmount !== undefined
-            ? String(Math.round(Number(parsed.totalAmount)))
-            : prev.amountMmk;
+          totalNum !== null ? String(Math.round(totalNum)) : prev.amountMmk;
 
         if (!totalVal && litersVal && priceVal) {
           totalVal = String(Math.round(parseFloat(litersVal) * parseFloat(priceVal)));
@@ -1061,7 +1241,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
 
   const exportBackupJSON = () => {
     const payload = {
-      app: 'Yangon DriveTrack',
+      app: 'Maersk Drive Track',
       version: 1,
       exportedAt: new Date().toISOString(),
       tripLogs,
@@ -1071,7 +1251,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `Yangon_DriveTrack_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+    link.download = `Maersk_DriveTrack_Backup_${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -1145,7 +1325,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `Yangon_Drive_Log_${new Date().toISOString().slice(0, 10)}.csv`);
+    link.setAttribute('download', `Maersk_DriveTrack_Log_${new Date().toISOString().slice(0, 10)}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -1189,7 +1369,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `Fuel_Claims_Report_${new Date().toISOString().slice(0, 10)}.csv`);
+    link.setAttribute('download', `Maersk_Fuel_Claims_${new Date().toISOString().slice(0, 10)}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -1205,7 +1385,105 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
     }
   };
 
-  // Available months across trip logs & fuel claims
+  // Available Weeks & Months
+  const availableWeeks = Array.from(
+    new Set([
+      currentWeekDefault,
+      ...tripLogs.map((l) => getWeekMondayKey(l.date)).filter(Boolean),
+      ...fuelClaims.map((c) => getWeekMondayKey(c.date)).filter(Boolean)
+    ])
+  )
+    .sort()
+    .reverse();
+
+  const weeklyLogs = tripLogs.filter((l) => getWeekMondayKey(l.date) === selectedWeek);
+  const weeklyClaims = fuelClaims.filter((c) => getWeekMondayKey(c.date) === selectedWeek);
+  const weeklyTotalKm = weeklyLogs.reduce((s, l) => s + Number(l.totalKm || 0), 0);
+  const weeklyEstFuel = weeklyLogs.reduce((s, l) => s + Number(l.totalLiters || 0), 0);
+  const weeklyVoucherLiters = weeklyClaims.reduce((s, c) => s + Number(c.liters || 0), 0);
+  const weeklyClaimsAmount = weeklyClaims.reduce((s, c) => s + Number(c.amountMmk || 0), 0);
+
+  // Build Shareable URL (#report=...) for current selected week
+  const buildWeeklySharePayload = () => ({
+    title: 'Maersk Drive Track - Weekly Report',
+    weekLabel: formatWeekRangeLabel(selectedWeek),
+    generatedAt: new Date().toLocaleDateString('en-GB'),
+    summary: {
+      tripsCount: weeklyLogs.length,
+      totalKm: Number(weeklyTotalKm.toFixed(1)),
+      estFuel: Number(weeklyEstFuel.toFixed(2)),
+      voucherLiters: Number(weeklyVoucherLiters.toFixed(2)),
+      claimsAmount: weeklyClaimsAmount
+    },
+    logs: weeklyLogs.map((l) => ({
+      id: l.id,
+      date: l.date,
+      tripType: l.tripType,
+      startKm: l.startKm,
+      endKm: l.endKm,
+      totalKm: l.totalKm,
+      totalLiters: l.totalLiters,
+      startLocation: l.startLocation,
+      destination: l.destination,
+      passengerName: l.passengerName,
+      purpose: l.purpose,
+      signed: Boolean(l.signature)
+    })),
+    claims: weeklyClaims.map((c) => ({
+      id: c.id,
+      date: c.date,
+      station: c.station,
+      voucherNo: c.voucherNo,
+      carNo: c.carNo,
+      fuelType: c.fuelType,
+      liters: c.liters,
+      pricePerLiter: c.pricePerLiter,
+      amountMmk: c.amountMmk,
+      status: c.status
+    }))
+  });
+
+  const handleCopyWeeklyShareLink = async () => {
+    const payload = buildWeeklySharePayload();
+    const encoded = encodeSharedPayload(payload);
+    const baseUrl = window.location.href.split('#')[0];
+    const shareUrl = `${baseUrl}#report=${encoded}`;
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = shareUrl;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    setLinkCopied(true);
+    setTimeout(() => setLinkCopied(false), 3500);
+  };
+
+  const handleShareWeeklyText = async () => {
+    const weekLabel = formatWeekRangeLabel(selectedWeek);
+    const encoded = encodeSharedPayload(buildWeeklySharePayload());
+    const shareUrl = `${window.location.href.split('#')[0]}#report=${encoded}`;
+    const text = `🚢 Maersk Drive Track — Weekly Report (${weekLabel})\n• Trips: ${weeklyLogs.length}\n• Distance: ${weeklyTotalKm.toFixed(1)} KM\n• Est. Fuel (8 km/L): ${weeklyEstFuel.toFixed(2)} L\n• Fuel Claims: ${weeklyClaimsAmount.toLocaleString()} MMK (${weeklyVoucherLiters.toFixed(2)} L)\n\nView Full Report:\n${shareUrl}`;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: `Maersk Drive Track Weekly Report (${weekLabel})`,
+          text,
+          url: shareUrl
+        });
+        return;
+      } catch {
+        // fallback to clipboard
+      }
+    }
+    await handleCopyWeeklyShareLink();
+  };
+
   const availableMonths = Array.from(
     new Set([
       currentMonthDefault,
@@ -1274,29 +1552,224 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
 
   const signingLog = tripLogs.find((l) => l.id === signingLogId) || null;
 
+  // =========================================================================
+  // PUBLIC / SHARED READ-ONLY WEEKLY REPORT VIEW (When opened via #report=...)
+  // =========================================================================
+  if (sharedReportData) {
+    const { weekLabel, generatedAt, summary, logs = [], claims = [] } = sharedReportData;
+    return (
+      <div
+        className={`min-h-screen ${
+          darkMode ? 'bg-slate-900 text-slate-100' : 'bg-slate-50 text-slate-800'
+        } font-sans`}
+      >
+        <header
+          className={`sticky top-0 z-30 px-4 py-3 flex items-center justify-between gap-2 border-b shadow-md ${
+            darkMode
+              ? 'bg-[#00243D] border-sky-900/60 text-white'
+              : 'bg-[#00243D] border-slate-200 text-white'
+          }`}
+        >
+          <div className="flex items-center space-x-2.5 min-w-0">
+            <MaerskStarLogo className="w-9 h-9 shrink-0 shadow" />
+            <div className="min-w-0">
+              <h1 className="font-bold text-sm sm:text-base leading-tight text-white truncate">
+                {t.appName}
+              </h1>
+              <p className="text-[10px] text-sky-200 truncate">{t.sharedBannerTitle}</p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0 print:hidden">
+            <button
+              type="button"
+              onClick={triggerPrintReport}
+              className="px-2.5 py-1.5 rounded-xl bg-[#42B0D5] hover:bg-sky-400 text-[#00243D] font-bold text-xs flex items-center gap-1 shadow"
+            >
+              <Printer className="w-3.5 h-3.5" /> PDF
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                window.history.replaceState(null, '', window.location.pathname + window.location.search);
+                setSharedReportData(null);
+              }}
+              className="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold"
+            >
+              {t.exitSharedBtn}
+            </button>
+          </div>
+        </header>
+
+        <main className="max-w-2xl mx-auto p-4 space-y-4 pb-12">
+          <div
+            className={`p-4 rounded-2xl border space-y-3 shadow-lg ${
+              darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'
+            }`}
+          >
+            <div className="flex items-center justify-between flex-wrap gap-2 border-b pb-2.5 border-slate-700/40">
+              <div>
+                <span className="text-[10px] uppercase tracking-wider font-bold text-[#42B0D5]">
+                  Official Weekly Mileage & Fuel Summary
+                </span>
+                <h2 className="text-base font-bold mt-0.5">{weekLabel}</h2>
+              </div>
+              <span className="text-[11px] opacity-70 font-mono">Generated: {generatedAt}</span>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <div className="p-3 rounded-xl bg-sky-500/10 border border-sky-500/25">
+                <p className="text-[10px] opacity-70">{t.weeklyTripsCount}</p>
+                <p className="text-lg font-bold text-[#42B0D5] font-mono mt-0.5">{summary.tripsCount}</p>
+              </div>
+              <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/25">
+                <p className="text-[10px] opacity-70">{t.weeklyTotalKm}</p>
+                <p className="text-lg font-bold text-indigo-400 font-mono mt-0.5">
+                  {summary.totalKm} KM
+                </p>
+              </div>
+              <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25">
+                <p className="text-[10px] opacity-70">{t.weeklyEstFuel}</p>
+                <p className="text-lg font-bold text-amber-400 font-mono mt-0.5">
+                  {summary.estFuel} L
+                </p>
+              </div>
+              <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+                <p className="text-[10px] opacity-70">{t.weeklyClaimedAmt}</p>
+                <p className="text-base font-bold text-emerald-400 font-mono mt-0.5">
+                  {Number(summary.claimsAmount || 0).toLocaleString()} MMK
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Shared Trip Breakdown */}
+          <div
+            className={`p-4 rounded-2xl border space-y-3 shadow ${
+              darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'
+            }`}
+          >
+            <h3 className="font-bold text-sm flex items-center gap-1.5 text-[#42B0D5]">
+              <Car className="w-4 h-4" /> {t.weeklyTripTableTitle} ({logs.length})
+            </h3>
+            {logs.length === 0 ? (
+              <p className="text-xs opacity-65 py-4 text-center">{t.noWeeklyData}</p>
+            ) : (
+              <div className="space-y-2.5">
+                {logs.map((l) => (
+                  <div
+                    key={l.id}
+                    className={`p-3 rounded-xl border text-xs space-y-1.5 ${
+                      darkMode ? 'bg-slate-900/70 border-slate-700' : 'bg-slate-50 border-slate-200'
+                    }`}
+                  >
+                    <div className="flex justify-between items-start gap-2">
+                      <div>
+                        <span className="font-mono opacity-65">{l.date}</span> •{' '}
+                        <span className="text-amber-400 font-semibold">{l.tripType}</span>
+                        <p className="font-bold text-sm mt-0.5">
+                          {l.startLocation} ➔ {l.destination}
+                        </p>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <span className="font-bold text-amber-400 block">{l.totalLiters} L</span>
+                        <span className="font-mono text-[11px] opacity-75">
+                          {l.totalKm} KM ({l.startKm}➔{l.endKm})
+                        </span>
+                      </div>
+                    </div>
+                    <div className="flex justify-between items-center text-[11px] opacity-80 pt-1 border-t border-slate-700/30">
+                      <span>
+                        Passenger: <strong className="text-indigo-400">{l.passengerName}</strong> ({l.purpose})
+                      </span>
+                      <span className={l.signed ? 'text-emerald-400 font-semibold' : 'text-rose-400'}>
+                        {l.signed ? '✓ Signed' : 'Unsigned'}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Shared Fuel Vouchers */}
+          {claims.length > 0 && (
+            <div
+              className={`p-4 rounded-2xl border space-y-3 shadow ${
+                darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'
+              }`}
+            >
+              <h3 className="font-bold text-sm flex items-center gap-1.5 text-emerald-400">
+                <Receipt className="w-4 h-4" /> {t.weeklyClaimTableTitle} ({claims.length})
+              </h3>
+              <div className="space-y-2">
+                {claims.map((c) => (
+                  <div
+                    key={c.id}
+                    className={`p-3 rounded-xl border text-xs flex justify-between items-center gap-2 ${
+                      darkMode ? 'bg-slate-900/70 border-slate-700' : 'bg-slate-50 border-slate-200'
+                    }`}
+                  >
+                    <div>
+                      <p className="font-bold">
+                        {c.station} <span className="font-mono font-normal opacity-70">({c.date})</span>
+                      </p>
+                      <p className="text-[11px] opacity-70 font-mono">
+                        {c.voucherNo} • {c.liters} L @ {Number(c.pricePerLiter || 0).toLocaleString()} MMK
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-bold text-amber-400 font-mono">
+                        {Number(c.amountMmk).toLocaleString()} MMK
+                      </p>
+                      <span
+                        className={`text-[10px] font-semibold ${
+                          c.status === 'Claimed' ? 'text-emerald-400' : 'text-amber-300'
+                        }`}
+                      >
+                        {c.status}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </main>
+      </div>
+    );
+  }
+
+  // =========================================================================
+  // MAIN APPLICATION VIEW
+  // =========================================================================
   return (
     <div
       className={`min-h-screen ${
         darkMode ? 'bg-slate-900 text-slate-100' : 'bg-slate-50 text-slate-800'
       } flex flex-col font-sans transition-colors duration-200`}
     >
-      {/* Top Header */}
+      {/* Top Header with Maersk Drive Track Logo */}
       <header
-        className={`sticky top-0 z-30 px-3.5 py-3 flex items-center justify-between gap-2 border-b shadow-md ${
+        className={`sticky top-0 z-30 px-3.5 py-2.5 flex items-center justify-between gap-2 border-b shadow-md ${
           darkMode
-            ? 'bg-slate-800/90 border-slate-700/80 backdrop-blur'
-            : 'bg-white/90 border-slate-200 backdrop-blur'
+            ? 'bg-[#00243D]/95 border-sky-900/60 backdrop-blur text-white'
+            : 'bg-white/95 border-slate-200 backdrop-blur text-slate-900'
         }`}
       >
         <div className="flex items-center space-x-2.5 min-w-0">
-          <div className="bg-gradient-to-tr from-amber-500 to-amber-600 p-2 rounded-xl text-white shadow-md shrink-0">
-            <Fuel className="w-5 h-5" />
-          </div>
+          <MaerskStarLogo className="w-9 h-9 shrink-0 shadow-md" />
           <div className="min-w-0">
-            <h1 className="font-bold text-sm sm:text-base leading-tight bg-gradient-to-r from-amber-400 to-indigo-400 bg-clip-text text-transparent truncate">
-              Yangon DriveTrack
+            <h1
+              className={`font-extrabold text-sm sm:text-base leading-tight tracking-tight truncate ${
+                darkMode ? 'text-white' : 'text-[#00243D]'
+              }`}
+            >
+              {t.appName}
             </h1>
-            <p className="text-[10px] opacity-70 truncate">{t.appSubtitle}</p>
+            <p className={`text-[10px] truncate ${darkMode ? 'text-sky-200/80' : 'text-slate-500'}`}>
+              {t.appSubtitle}
+            </p>
           </div>
         </div>
 
@@ -1307,8 +1780,8 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
             aria-label="Toggle Language"
             className={`px-2 py-1.5 rounded-xl border text-[11px] font-bold flex items-center gap-1 transition ${
               darkMode
-                ? 'bg-indigo-500/15 border-indigo-500/40 text-indigo-300 hover:bg-indigo-500/25'
-                : 'bg-indigo-50 border-indigo-200 text-indigo-700 hover:bg-indigo-100'
+                ? 'bg-[#42B0D5]/15 border-[#42B0D5]/40 text-[#42B0D5] hover:bg-[#42B0D5]/25'
+                : 'bg-sky-50 border-sky-200 text-[#00243D] hover:bg-sky-100'
             }`}
           >
             <Languages className="w-3.5 h-3.5" />
@@ -1320,7 +1793,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
             onClick={() => setDarkMode(!darkMode)}
             className={`p-2 rounded-xl border transition ${
               darkMode
-                ? 'bg-slate-700 border-slate-600 text-amber-400'
+                ? 'bg-slate-800 border-slate-700 text-[#42B0D5]'
                 : 'bg-slate-100 border-slate-300 text-slate-600'
             }`}
           >
@@ -1331,9 +1804,9 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
 
       {/* Main Body */}
       <main className="flex-1 max-w-md w-full mx-auto p-4 space-y-4 pb-24">
-        {/* Top 4-Tab Controls */}
+        {/* Top 5-Tab Controls */}
         <div
-          className={`grid grid-cols-4 p-1 rounded-2xl border text-[11px] font-semibold print:hidden ${
+          className={`grid grid-cols-5 p-1 rounded-2xl border text-[10px] sm:text-[11px] font-semibold print:hidden ${
             darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200 shadow-sm'
           }`}
         >
@@ -1341,7 +1814,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
             type="button"
             onClick={() => setActiveTab('tracker')}
             className={`py-2 rounded-xl transition flex items-center justify-center gap-1 ${
-              activeTab === 'tracker' ? 'bg-amber-600 text-white shadow-md' : 'opacity-70 hover:opacity-100'
+              activeTab === 'tracker' ? 'bg-[#42B0D5] text-[#00243D] font-bold shadow-md' : 'opacity-70 hover:opacity-100'
             }`}
           >
             <Play className="w-3 h-3" /> {t.tabTracker}
@@ -1350,21 +1823,30 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
             type="button"
             onClick={() => setActiveTab('logs')}
             className={`py-2 rounded-xl transition flex items-center justify-center gap-1 relative ${
-              activeTab === 'logs' ? 'bg-amber-600 text-white shadow-md' : 'opacity-70 hover:opacity-100'
+              activeTab === 'logs' ? 'bg-[#42B0D5] text-[#00243D] font-bold shadow-md' : 'opacity-70 hover:opacity-100'
             }`}
           >
             <FileText className="w-3 h-3" /> {t.tabLogs}
             {unsignedCount > 0 && (
-              <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-rose-500 text-white">
+              <span className="px-1 rounded-full text-[9px] font-bold bg-rose-500 text-white">
                 {unsignedCount}
               </span>
             )}
           </button>
           <button
             type="button"
+            onClick={() => setActiveTab('weekly')}
+            className={`py-2 rounded-xl transition flex items-center justify-center gap-1 ${
+              activeTab === 'weekly' ? 'bg-[#42B0D5] text-[#00243D] font-bold shadow-md' : 'opacity-70 hover:opacity-100'
+            }`}
+          >
+            <BarChart3 className="w-3 h-3" /> {t.tabWeekly}
+          </button>
+          <button
+            type="button"
             onClick={() => setActiveTab('claims')}
             className={`py-2 rounded-xl transition flex items-center justify-center gap-1 ${
-              activeTab === 'claims' ? 'bg-amber-600 text-white shadow-md' : 'opacity-70 hover:opacity-100'
+              activeTab === 'claims' ? 'bg-[#42B0D5] text-[#00243D] font-bold shadow-md' : 'opacity-70 hover:opacity-100'
             }`}
           >
             <Receipt className="w-3 h-3" /> {t.tabClaims}
@@ -1373,7 +1855,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
             type="button"
             onClick={() => setActiveTab('nav')}
             className={`py-2 rounded-xl transition flex items-center justify-center gap-1 ${
-              activeTab === 'nav' ? 'bg-amber-600 text-white shadow-md' : 'opacity-70 hover:opacity-100'
+              activeTab === 'nav' ? 'bg-[#42B0D5] text-[#00243D] font-bold shadow-md' : 'opacity-70 hover:opacity-100'
             }`}
           >
             <Navigation className="w-3 h-3" /> {t.tabNav}
@@ -1390,7 +1872,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                 }`}
               >
                 <p className="text-[11px] opacity-70 font-medium flex items-center gap-1">
-                  <Compass className="w-3.5 h-3.5 text-indigo-400" /> {t.todayDistance}
+                  <Compass className="w-3.5 h-3.5 text-[#42B0D5]" /> {t.todayDistance}
                 </p>
                 <p className="text-xl font-bold mt-1">
                   {todayTotalKm.toFixed(1)} <span className="text-xs font-normal opacity-70">{t.kmUnit}</span>
@@ -1416,7 +1898,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
               className={`px-3.5 py-2.5 rounded-xl border flex items-center justify-between gap-2 text-xs ${
                 darkMode
                   ? 'bg-slate-800/60 border-slate-700/80'
-                  : 'bg-indigo-50/60 border-indigo-100 text-indigo-900'
+                  : 'bg-sky-50/70 border-sky-200 text-slate-800'
               }`}
             >
               <div className="flex items-center space-x-2 min-w-0">
@@ -1434,7 +1916,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                 type="button"
                 onClick={fetchLiveGPS}
                 disabled={isLocating}
-                className="text-[11px] text-indigo-400 hover:underline flex items-center gap-1 shrink-0 font-medium"
+                className="text-[11px] text-[#42B0D5] hover:underline flex items-center gap-1 shrink-0 font-medium"
               >
                 <Crosshair className={`w-3 h-3 ${isLocating ? 'animate-spin' : ''}`} />
                 {isLocating ? t.locating : t.refreshGps}
@@ -1470,13 +1952,13 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                 <div className="flex items-center space-x-2">
                   <div
                     className={`w-3 h-3 rounded-full ${
-                      isTripActive ? 'bg-amber-500 animate-pulse' : 'bg-slate-400'
+                      isTripActive ? 'bg-[#42B0D5] animate-pulse' : 'bg-slate-400'
                     }`}
                   />
                   <h2 className="font-semibold text-sm">{isTripActive ? t.activeTrip : t.startNewTrip}</h2>
                 </div>
                 {isTripActive && (
-                  <span className="text-[10px] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-full font-mono">
+                  <span className="text-[10px] bg-[#42B0D5]/20 text-[#42B0D5] border border-[#42B0D5]/30 px-2 py-0.5 rounded-full font-mono">
                     {t.loggingActive}
                   </span>
                 )}
@@ -1494,7 +1976,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                         placeholder={t.startKmPlaceholder}
                         value={startKm}
                         onChange={(e) => setStartKm(e.target.value)}
-                        className={`w-full rounded-xl px-3.5 py-2.5 font-mono text-lg border focus:outline-none focus:border-amber-500 ${
+                        className={`w-full rounded-xl px-3.5 py-2.5 font-mono text-lg border focus:outline-none focus:border-[#42B0D5] ${
                           darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'
                         }`}
                       />
@@ -1507,7 +1989,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                     <select
                       value={tripType}
                       onChange={(e) => handleTripTypeChange(e.target.value)}
-                      className={`w-full rounded-xl px-3 py-2 text-xs border focus:outline-none focus:border-amber-500 ${
+                      className={`w-full rounded-xl px-3 py-2 text-xs border focus:outline-none focus:border-[#42B0D5] ${
                         darkMode
                           ? 'bg-slate-900 border-slate-700 text-slate-200'
                           : 'bg-slate-50 border-slate-300'
@@ -1552,7 +2034,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                   <button
                     type="button"
                     onClick={handleStartTrip}
-                    className="w-full bg-amber-600 hover:bg-amber-500 active:scale-[0.98] text-white py-3 rounded-xl font-bold flex items-center justify-center space-x-2 shadow-lg shadow-amber-900/20 transition text-sm"
+                    className="w-full bg-[#42B0D5] hover:bg-sky-400 active:scale-[0.98] text-[#00243D] py-3 rounded-xl font-bold flex items-center justify-center space-x-2 shadow-lg transition text-sm"
                   >
                     <Play className="w-4 h-4 fill-current" />
                     <span>{t.startTripBtn}</span>
@@ -1567,11 +2049,11 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                   >
                     <div className="flex justify-between opacity-80">
                       <span>{t.tripCategoryLbl}</span>
-                      <span className="font-semibold text-amber-400">{tripType}</span>
+                      <span className="font-semibold text-[#42B0D5]">{tripType}</span>
                     </div>
                     <div className="flex justify-between opacity-80">
                       <span>{t.startKmLbl}</span>
-                      <span className="font-mono font-bold text-amber-400">{startKm} KM</span>
+                      <span className="font-mono font-bold text-[#42B0D5]">{startKm} KM</span>
                     </div>
                     <div className="flex justify-between opacity-80">
                       <span>{t.startTimeLbl}</span>
@@ -1603,14 +2085,14 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                         placeholder={`${t.endKmPlaceholder} ${startKm}`}
                         value={endKm}
                         onChange={(e) => setEndKm(e.target.value)}
-                        className={`w-full rounded-xl px-3.5 py-2.5 font-mono text-lg border focus:outline-none focus:border-amber-500 ${
+                        className={`w-full rounded-xl px-3.5 py-2.5 font-mono text-lg border focus:outline-none focus:border-[#42B0D5] ${
                           darkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-300'
                         }`}
                       />
                     </div>
 
                     {endKm && Number(endKm) > Number(startKm) && (
-                      <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex justify-between items-center text-xs">
+                      <div className="p-3 rounded-xl bg-[#42B0D5]/10 border border-[#42B0D5]/30 flex justify-between items-center text-xs">
                         <div>
                           <p className="opacity-70">{t.distanceTravelled}</p>
                           <p className="font-bold text-sm">
@@ -1619,7 +2101,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                         </div>
                         <div className="text-right">
                           <p className="opacity-70">{t.fuelConsumed}</p>
-                          <p className="font-bold text-sm text-amber-400">
+                          <p className="font-bold text-sm text-[#42B0D5]">
                             {((Number(endKm) - Number(startKm)) / KM_PER_LITER).toFixed(2)} {t.litersUnit}
                           </p>
                         </div>
@@ -1659,7 +2141,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                     <div className="space-y-1.5">
                       <div className="flex justify-between items-center gap-2">
                         <label className="text-xs font-medium flex items-center gap-1">
-                          <PenTool className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                          <PenTool className="w-3.5 h-3.5 text-[#42B0D5] shrink-0" />
                           <span>{t.signatureLabel}</span>
                         </label>
                         <button
@@ -1713,7 +2195,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-xs font-bold flex items-center gap-1.5 text-indigo-400">
+                <h3 className="text-xs font-bold flex items-center gap-1.5 text-[#42B0D5]">
                   <Calendar className="w-4 h-4" /> {t.monthlySummaryTitle}
                 </h3>
                 <select
@@ -1805,7 +2287,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
 
                 <span className="opacity-75 truncate">
                   <strong className="font-mono">{filteredTotalKm.toFixed(1)} KM</strong> •{' '}
-                  <strong className="font-mono text-amber-400">{filteredTotalLiters.toFixed(2)} L</strong>
+                  <strong className="font-mono text-[#42B0D5]">{filteredTotalLiters.toFixed(2)} L</strong>
                 </span>
 
                 {unsignedCount > 0 && (
@@ -1842,7 +2324,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                 <button
                   type="button"
                   onClick={triggerPrintReport}
-                  className="bg-amber-600 hover:bg-amber-500 text-white px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 shadow"
+                  className="bg-[#42B0D5] hover:bg-sky-400 text-[#00243D] px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 shadow"
                 >
                   <Printer className="w-3.5 h-3.5" /> PDF
                 </button>
@@ -1854,7 +2336,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                   onClick={() => setFilterType('All')}
                   className={`px-2.5 py-1 rounded-lg whitespace-nowrap transition ${
                     filterType === 'All'
-                      ? 'bg-amber-600 text-white font-semibold'
+                      ? 'bg-[#42B0D5] text-[#00243D] font-bold'
                       : darkMode
                       ? 'bg-slate-700 text-slate-300'
                       : 'bg-slate-100 text-slate-600'
@@ -1889,7 +2371,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                     onClick={() => setFilterType(cat)}
                     className={`px-2.5 py-1 rounded-lg whitespace-nowrap transition ${
                       filterType === cat
-                        ? 'bg-amber-600 text-white font-semibold'
+                        ? 'bg-[#42B0D5] text-[#00243D] font-bold'
                         : darkMode
                         ? 'bg-slate-700 text-slate-300'
                         : 'bg-slate-100 text-slate-600'
@@ -1902,7 +2384,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
             </div>
 
             <div className="hidden print:block text-black p-4 space-y-2">
-              <h1 className="text-xl font-bold">Yangon DriveTrack - Official Mileage & Fuel Report</h1>
+              <h1 className="text-xl font-bold">Maersk Drive Track - Official Mileage & Fuel Report</h1>
               <p className="text-xs">
                 Standard Conversion: 8.0 KM per 1 Liter | Total: {filteredTotalKm.toFixed(1)} KM (
                 {filteredTotalLiters.toFixed(2)} L)
@@ -1933,12 +2415,12 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="text-xs font-mono opacity-60">{log.date}</span>
-                          <span className="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full font-medium border border-amber-500/20">
+                          <span className="text-[10px] bg-[#42B0D5]/15 text-[#42B0D5] px-2 py-0.5 rounded-full font-medium border border-[#42B0D5]/25">
                             {log.tripType}
                           </span>
                         </div>
                         <h3 className="font-bold text-sm mt-1 break-words">
-                          {log.startLocation} <span className="text-amber-400">➔</span> {log.destination}
+                          {log.startLocation} <span className="text-[#42B0D5]">➔</span> {log.destination}
                         </h3>
                       </div>
                       <div className="text-right shrink-0">
@@ -1954,7 +2436,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                     <div className="grid grid-cols-2 gap-2 text-xs opacity-90">
                       <div>
                         <span className="opacity-50 block text-[10px]">{t.passengerCap}</span>
-                        <span className="font-medium text-indigo-400">{log.passengerName}</span>
+                        <span className="font-medium text-[#42B0D5]">{log.passengerName}</span>
                       </div>
                       <div>
                         <span className="opacity-50 block text-[10px]">{t.purposeCap}</span>
@@ -2004,7 +2486,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                         <button
                           type="button"
                           onClick={() => openSignModalForLog(log)}
-                          className="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white shadow flex items-center gap-1 shrink-0"
+                          className="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#42B0D5] hover:bg-sky-400 text-[#00243D] shadow flex items-center gap-1 shrink-0"
                         >
                           <PenTool className="w-3 h-3" /> {t.signNowBtn}
                         </button>
@@ -2016,7 +2498,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                         href={buildGoogleMapsUrl(log.destination)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs text-indigo-400 hover:underline flex items-center gap-1"
+                        className="text-xs text-[#42B0D5] hover:underline flex items-center gap-1"
                       >
                         <Navigation className="w-3 h-3" /> {t.openGoogleMaps}
                       </a>
@@ -2051,20 +2533,226 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                 onClick={exportBackupJSON}
                 className="flex-1 py-2 px-3 rounded-xl font-semibold bg-slate-700 hover:bg-slate-600 text-white flex items-center justify-center gap-1.5"
               >
-                <Download className="w-3.5 h-3.5 text-amber-400" /> {t.backupExportBtn}
+                <Download className="w-3.5 h-3.5 text-[#42B0D5]" /> {t.backupExportBtn}
               </button>
               <button
                 type="button"
                 onClick={() => backupFileInputRef.current?.click()}
                 className="flex-1 py-2 px-3 rounded-xl font-semibold bg-slate-700 hover:bg-slate-600 text-white flex items-center justify-center gap-1.5"
               >
-                <Upload className="w-3.5 h-3.5 text-indigo-400" /> {t.backupImportBtn}
+                <Upload className="w-3.5 h-3.5 text-amber-400" /> {t.backupImportBtn}
               </button>
             </div>
           </div>
         )}
 
-        {/* TAB 3: FUEL CLAIMS (WITH PUTER AI RECEIPT SCANNER) */}
+        {/* TAB 3: WEEKLY REPORT & PUBLIC SHARE LINK */}
+        {activeTab === 'weekly' && (
+          <div className="space-y-4">
+            <div
+              className={`p-4 rounded-2xl border space-y-3.5 shadow-lg ${
+                darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2 border-b pb-2.5 border-slate-700/50">
+                <div className="flex items-center gap-2">
+                  <MaerskStarLogo className="w-7 h-7 shrink-0" />
+                  <div>
+                    <h2 className="font-bold text-sm leading-tight">{t.weeklyReportTitle}</h2>
+                    <p className="text-[10px] opacity-65">{t.appName}</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={triggerPrintReport}
+                  className="px-2.5 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold flex items-center gap-1 print:hidden"
+                >
+                  <Printer className="w-3.5 h-3.5" /> PDF
+                </button>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-medium opacity-75 mb-1">
+                  {t.selectWeekLbl}
+                </label>
+                <select
+                  value={selectedWeek}
+                  onChange={(e) => setSelectedWeek(e.target.value)}
+                  className={`w-full rounded-xl px-3 py-2 text-xs font-mono border ${
+                    darkMode ? 'bg-slate-900 border-slate-700 text-slate-100' : 'bg-slate-50 border-slate-300'
+                  }`}
+                >
+                  {availableWeeks.map((wKey) => (
+                    <option key={wKey} value={wKey}>
+                      {formatWeekRangeLabel(wKey)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* 4 Weekly KPI Cards */}
+              <div className="grid grid-cols-2 gap-2.5 text-xs">
+                <div className="p-3 rounded-xl bg-[#42B0D5]/10 border border-[#42B0D5]/30">
+                  <p className="text-[10px] opacity-75">{t.weeklyTripsCount}</p>
+                  <p className="text-lg font-bold text-[#42B0D5] font-mono mt-0.5">{weeklyLogs.length}</p>
+                </div>
+                <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/30">
+                  <p className="text-[10px] opacity-75">{t.weeklyTotalKm}</p>
+                  <p className="text-lg font-bold text-indigo-400 font-mono mt-0.5">
+                    {weeklyTotalKm.toFixed(1)} KM
+                  </p>
+                </div>
+                <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30">
+                  <p className="text-[10px] opacity-75">{t.weeklyEstFuel}</p>
+                  <p className="text-lg font-bold text-amber-400 font-mono mt-0.5">
+                    {weeklyEstFuel.toFixed(2)} L
+                  </p>
+                </div>
+                <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+                  <p className="text-[10px] opacity-75">{t.weeklyClaimedAmt}</p>
+                  <p className="text-base font-bold text-emerald-400 font-mono mt-0.5">
+                    {weeklyClaimsAmount.toLocaleString()} MMK
+                  </p>
+                </div>
+              </div>
+
+              {/* Share Buttons so others can view */}
+              <div className="space-y-2 pt-1 print:hidden">
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyWeeklyShareLink}
+                    className="py-2.5 px-3 rounded-xl text-xs font-bold bg-[#42B0D5] hover:bg-sky-400 text-[#00243D] flex items-center justify-center gap-1.5 shadow transition"
+                  >
+                    {linkCopied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                    <span>{t.shareLinkBtn}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleShareWeeklyText}
+                    className="py-2.5 px-3 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center gap-1.5 shadow transition"
+                  >
+                    <Share2 className="w-4 h-4" />
+                    <span>{t.shareSummaryTextBtn}</span>
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSharedReportData(buildWeeklySharePayload())}
+                  className={`w-full py-2 px-3 rounded-xl text-xs font-semibold border flex items-center justify-center gap-1.5 transition ${
+                    darkMode
+                      ? 'bg-slate-900 border-slate-700 text-sky-300 hover:bg-slate-700'
+                      : 'bg-slate-50 border-slate-300 text-slate-700 hover:bg-slate-100'
+                  }`}
+                >
+                  <Eye className="w-3.5 h-3.5" /> {t.previewSharedBtn}
+                </button>
+
+                {linkCopied && (
+                  <div className="px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                    <span>{t.linkCopiedMsg}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Weekly Trip Breakdown */}
+            <div
+              className={`p-4 rounded-2xl border space-y-3 ${
+                darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'
+              }`}
+            >
+              <h3 className="text-xs font-bold flex items-center gap-1.5 text-[#42B0D5]">
+                <Car className="w-4 h-4" /> {t.weeklyTripTableTitle} ({weeklyLogs.length})
+              </h3>
+
+              {weeklyLogs.length === 0 ? (
+                <p className="text-xs opacity-60 text-center py-6">{t.noWeeklyData}</p>
+              ) : (
+                <div className="space-y-2.5">
+                  {weeklyLogs.map((l) => (
+                    <div
+                      key={l.id}
+                      className={`p-3 rounded-xl border text-xs space-y-1 ${
+                        darkMode ? 'bg-slate-900/70 border-slate-700' : 'bg-slate-50 border-slate-200'
+                      }`}
+                    >
+                      <div className="flex justify-between items-start gap-2">
+                        <div>
+                          <span className="font-mono opacity-65">{l.date}</span> •{' '}
+                          <span className="text-[#42B0D5] font-semibold">{l.tripType}</span>
+                          <p className="font-bold mt-0.5">
+                            {l.startLocation} ➔ {l.destination}
+                          </p>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <span className="font-bold text-amber-400 block">{l.totalLiters} L</span>
+                          <span className="font-mono text-[11px] opacity-70">{l.totalKm} KM</span>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center text-[11px] opacity-75">
+                        <span>
+                          {l.passengerName} • {l.purpose}
+                        </span>
+                        <span className={l.signature ? 'text-emerald-400' : 'text-rose-400'}>
+                          {l.signature ? t.sigSignedBadge : t.pendingSigFilter}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Weekly Fuel Vouchers */}
+            {weeklyClaims.length > 0 && (
+              <div
+                className={`p-4 rounded-2xl border space-y-3 ${
+                  darkMode ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'
+                }`}
+              >
+                <h3 className="text-xs font-bold flex items-center gap-1.5 text-emerald-400">
+                  <Receipt className="w-4 h-4" /> {t.weeklyClaimTableTitle} ({weeklyClaims.length})
+                </h3>
+                <div className="space-y-2">
+                  {weeklyClaims.map((c) => (
+                    <div
+                      key={c.id}
+                      className={`p-3 rounded-xl border text-xs flex justify-between items-center gap-2 ${
+                        darkMode ? 'bg-slate-900/70 border-slate-700' : 'bg-slate-50 border-slate-200'
+                      }`}
+                    >
+                      <div>
+                        <p className="font-bold">
+                          {c.station} <span className="font-mono font-normal opacity-65">({c.date})</span>
+                        </p>
+                        <p className="text-[11px] opacity-70 font-mono">
+                          {c.liters} L @ {Number(c.pricePerLiter || 0).toLocaleString()} MMK
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <p className="font-bold text-amber-400 font-mono">
+                          {Number(c.amountMmk).toLocaleString()} MMK
+                        </p>
+                        <span
+                          className={`text-[10px] font-semibold ${
+                            c.status === 'Claimed' ? 'text-emerald-400' : 'text-amber-300'
+                          }`}
+                        >
+                          {c.status}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* TAB 4: FUEL CLAIMS (WITH PUTER AI RECEIPT SCANNER) */}
         {activeTab === 'claims' && (
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-3">
@@ -2111,9 +2799,9 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
             >
               <div className="flex items-center justify-between gap-2 border-b pb-2.5 border-slate-700/50">
                 <h2 className="font-bold text-sm flex items-center gap-1.5">
-                  <Receipt className="w-4 h-4 text-amber-400" /> {t.addClaimTitle}
+                  <Receipt className="w-4 h-4 text-[#42B0D5]" /> {t.addClaimTitle}
                 </h2>
-                <span className="text-[10px] text-amber-400 font-semibold flex items-center gap-1">
+                <span className="text-[10px] text-[#42B0D5] font-semibold flex items-center gap-1">
                   <Sparkles className="w-3 h-3" /> {t.photoVoucherBadge}
                 </span>
               </div>
@@ -2156,7 +2844,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
 
                         {isScanningReceipt && (
                           <div className="absolute inset-0 bg-slate-950/75 backdrop-blur-[1px] flex flex-col items-center justify-center text-white p-3 text-center">
-                            <Loader2 className="w-6 h-6 text-amber-400 animate-spin mb-1.5" />
+                            <Loader2 className="w-6 h-6 text-[#42B0D5] animate-spin mb-1.5" />
                             <p className="text-xs font-semibold">{t.scanningReceipt}</p>
                           </div>
                         )}
@@ -2177,13 +2865,13 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                           onClick={() => claimCameraInputRef.current?.click()}
                           className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-700 hover:bg-slate-600 text-white flex items-center gap-1 disabled:opacity-50"
                         >
-                          <Camera className="w-3 h-3 text-amber-400" /> {t.takePhotoBtn}
+                          <Camera className="w-3 h-3 text-[#42B0D5]" /> {t.takePhotoBtn}
                         </button>
                         <button
                           type="button"
                           disabled={isScanningReceipt}
                           onClick={() => extractReceiptWithPuter(claimForm.receiptImage)}
-                          className="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1 disabled:opacity-50"
+                          className="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#42B0D5] hover:bg-sky-400 text-[#00243D] flex items-center gap-1 disabled:opacity-50"
                         >
                           <Sparkles className="w-3 h-3" /> {t.reScanBtn}
                         </button>
@@ -2196,13 +2884,13 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                         onClick={() => claimGalleryInputRef.current?.click()}
                         className="flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-white flex items-center justify-center gap-1.5 transition"
                       >
-                        <Upload className="w-4 h-4 text-amber-400" />
+                        <Upload className="w-4 h-4 text-[#42B0D5]" />
                         <span>{t.pickGalleryBtn}</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => claimCameraInputRef.current?.click()}
-                        className="flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center justify-center gap-1.5 shadow transition"
+                        className="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-[#42B0D5] hover:bg-sky-400 text-[#00243D] flex items-center justify-center gap-1.5 shadow transition"
                       >
                         <Camera className="w-4 h-4" />
                         <span>{t.takePhotoBtn}</span>
@@ -2300,7 +2988,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                   <input
                     type="number"
                     step="0.01"
-                    placeholder="36.40"
+                    placeholder="17"
                     value={claimForm.liters}
                     onChange={(e) => handleClaimFieldChange('liters', e.target.value)}
                     className={`w-full rounded-xl px-2.5 py-2 text-xs font-mono border ${
@@ -2312,7 +3000,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                   <label className="block text-xs font-medium opacity-80 mb-1">{t.pricePerLiterLbl}</label>
                   <input
                     type="number"
-                    placeholder="1700"
+                    placeholder="3640"
                     value={claimForm.pricePerLiter}
                     onChange={(e) => handleClaimFieldChange('pricePerLiter', e.target.value)}
                     className={`w-full rounded-xl px-2.5 py-2 text-xs font-mono border ${
@@ -2370,7 +3058,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
               <button
                 type="submit"
                 disabled={isScanningReceipt}
-                className="w-full bg-amber-600 hover:bg-amber-500 disabled:opacity-50 text-white py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow transition"
+                className="w-full bg-[#42B0D5] hover:bg-sky-400 disabled:opacity-50 text-[#00243D] py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow transition"
               >
                 <Plus className="w-4 h-4" /> {t.saveClaimBtn}
               </button>
@@ -2424,7 +3112,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                 <button
                   type="button"
                   onClick={triggerPrintReport}
-                  className="bg-amber-600 hover:bg-amber-500 text-white px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 shadow"
+                  className="bg-[#42B0D5] hover:bg-sky-400 text-[#00243D] px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 shadow"
                 >
                   <Printer className="w-3.5 h-3.5" /> PDF
                 </button>
@@ -2436,7 +3124,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                   onClick={() => setClaimFilter('All')}
                   className={`py-1.5 rounded-lg font-semibold transition ${
                     claimFilter === 'All'
-                      ? 'bg-amber-600 text-white'
+                      ? 'bg-[#42B0D5] text-[#00243D] font-bold'
                       : darkMode
                       ? 'bg-slate-700 text-slate-300'
                       : 'bg-slate-100 text-slate-600'
@@ -2471,15 +3159,6 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                   {t.filterClaimed} ({claimedClaims.length})
                 </button>
               </div>
-            </div>
-
-            <div className="hidden print:block text-black p-4 space-y-1">
-              <h1 className="text-xl font-bold">Yangon DriveTrack - Fuel Reimbursement Report</h1>
-              <p className="text-xs">
-                Pending: {pendingTotalMmk.toLocaleString()} MMK ({pendingClaims.length}) | Claimed:{' '}
-                {claimedTotalMmk.toLocaleString()} MMK ({claimedClaims.length})
-              </p>
-              <div className="border-b border-black pb-2" />
             </div>
 
             {filteredClaims.length === 0 ? (
@@ -2588,7 +3267,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
           </div>
         )}
 
-        {/* TAB 4: GOOGLE MAPS ONLY NAVIGATION */}
+        {/* TAB 5: GOOGLE MAPS NAVIGATION */}
         {activeTab === 'nav' && (
           <div className="space-y-4">
             <div
@@ -2598,13 +3277,13 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
             >
               <div className="flex justify-between items-center text-xs">
                 <span className="font-bold flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-amber-400" /> {t.currentGpsOrigin}
+                  <MapPin className="w-4 h-4 text-[#42B0D5]" /> {t.currentGpsOrigin}
                 </span>
                 <button
                   type="button"
                   onClick={fetchLiveGPS}
                   disabled={isLocating}
-                  className="text-[11px] text-indigo-400 hover:underline flex items-center gap-1 font-medium"
+                  className="text-[11px] text-[#42B0D5] hover:underline flex items-center gap-1 font-medium"
                 >
                   <Crosshair className={`w-3 h-3 ${isLocating ? 'animate-spin' : ''}`} />
                   {isLocating ? t.locating : t.refreshGps}
@@ -2656,7 +3335,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
               }`}
             >
               <div className="flex items-center justify-between">
-                <h3 className="font-bold text-xs flex items-center gap-1.5 text-amber-400">
+                <h3 className="font-bold text-xs flex items-center gap-1.5 text-[#42B0D5]">
                   <Compass className="w-4 h-4" /> {t.customRouteTitle}
                 </h3>
                 <span className="text-[10px] opacity-60">{t.drivingMode}</span>
@@ -2677,7 +3356,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                   href={buildGoogleMapsUrl(navDestinationInput)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-amber-900/20 transition"
+                  className="w-full bg-[#42B0D5] hover:bg-sky-400 text-[#00243D] py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-lg transition"
                 >
                   <Navigation className="w-4 h-4 fill-current" /> {t.startGoogleMapsNav}{' '}
                   <ExternalLink className="w-3.5 h-3.5 opacity-70" />
@@ -2698,7 +3377,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                     }`}
                   >
                     <div className="flex items-center space-x-3">
-                      <div className="p-2 bg-amber-500/10 text-amber-400 rounded-lg">
+                      <div className="p-2 bg-[#42B0D5]/15 text-[#42B0D5] rounded-lg">
                         <MapPin className="w-4 h-4" />
                       </div>
                       <div>
@@ -2711,7 +3390,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                       href={buildGoogleMapsUrl(loc.query)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bg-amber-600 hover:bg-amber-500 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold shadow flex items-center gap-1 transition shrink-0"
+                      className="bg-[#42B0D5] hover:bg-sky-400 text-[#00243D] px-3 py-1.5 rounded-xl text-[11px] font-bold shadow flex items-center gap-1 transition shrink-0"
                     >
                       <Navigation className="w-3 h-3 fill-current" /> Google Maps
                     </a>
@@ -2734,7 +3413,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
             <div className="flex items-center justify-between border-b pb-2.5 border-slate-700/50">
               <div>
                 <h3 className="font-bold text-sm flex items-center gap-1.5">
-                  <PenTool className="w-4 h-4 text-amber-400" /> {t.sigModalTitle}
+                  <PenTool className="w-4 h-4 text-[#42B0D5]" /> {t.sigModalTitle}
                   {batchQueueIds.length > 0 && (
                     <span className="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                       +{batchQueueIds.length} left
@@ -2802,7 +3481,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                   <button
                     type="button"
                     onClick={() => commitModalSignature(true)}
-                    className="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white shadow"
+                    className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#42B0D5] hover:bg-sky-400 text-[#00243D] shadow"
                   >
                     {t.saveAndNextBtn}
                   </button>
@@ -2810,7 +3489,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
                   <button
                     type="button"
                     onClick={() => commitModalSignature(false)}
-                    className="px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white shadow"
+                    className="px-4 py-2 rounded-xl text-xs font-bold bg-[#42B0D5] hover:bg-sky-400 text-[#00243D] shadow"
                   >
                     {t.saveSigBtn}
                   </button>
@@ -2840,7 +3519,7 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
 
       {/* Bottom Sticky Navigation */}
       <footer
-        className={`fixed bottom-0 left-0 right-0 py-2.5 px-4 border-t z-40 max-w-md mx-auto backdrop-blur-md print:hidden ${
+        className={`fixed bottom-0 left-0 right-0 py-2 px-3 border-t z-40 max-w-md mx-auto backdrop-blur-md print:hidden ${
           darkMode ? 'bg-slate-900/95 border-slate-800' : 'bg-white/95 border-slate-200'
         }`}
       >
@@ -2848,41 +3527,51 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
           <button
             type="button"
             onClick={() => setActiveTab('tracker')}
-            className={`flex flex-col items-center space-y-1 text-[11px] ${
-              activeTab === 'tracker' ? 'text-amber-400 font-bold' : 'opacity-55'
+            className={`flex flex-col items-center space-y-1 text-[10px] ${
+              activeTab === 'tracker' ? 'text-[#42B0D5] font-bold' : 'opacity-55'
             }`}
           >
-            <Car className="w-5 h-5" />
+            <Car className="w-4 h-4" />
             <span>{t.bottomDrive}</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('logs')}
-            className={`flex flex-col items-center space-y-1 text-[11px] relative ${
-              activeTab === 'logs' ? 'text-amber-400 font-bold' : 'opacity-55'
+            className={`flex flex-col items-center space-y-1 text-[10px] ${
+              activeTab === 'logs' ? 'text-[#42B0D5] font-bold' : 'opacity-55'
             }`}
           >
-            <FileText className="w-5 h-5" />
+            <FileText className="w-4 h-4" />
             <span>{t.bottomKm}</span>
           </button>
           <button
             type="button"
-            onClick={() => setActiveTab('claims')}
-            className={`flex flex-col items-center space-y-1 text-[11px] ${
-              activeTab === 'claims' ? 'text-amber-400 font-bold' : 'opacity-55'
+            onClick={() => setActiveTab('weekly')}
+            className={`flex flex-col items-center space-y-1 text-[10px] ${
+              activeTab === 'weekly' ? 'text-[#42B0D5] font-bold' : 'opacity-55'
             }`}
           >
-            <Receipt className="w-5 h-5" />
+            <BarChart3 className="w-4 h-4" />
+            <span>{t.bottomWeekly}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('claims')}
+            className={`flex flex-col items-center space-y-1 text-[10px] ${
+              activeTab === 'claims' ? 'text-[#42B0D5] font-bold' : 'opacity-55'
+            }`}
+          >
+            <Receipt className="w-4 h-4" />
             <span>{t.bottomClaims}</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('nav')}
-            className={`flex flex-col items-center space-y-1 text-[11px] ${
-              activeTab === 'nav' ? 'text-amber-400 font-bold' : 'opacity-55'
+            className={`flex flex-col items-center space-y-1 text-[10px] ${
+              activeTab === 'nav' ? 'text-[#42B0D5] font-bold' : 'opacity-55'
             }`}
           >
-            <Navigation className="w-5 h-5" />
+            <Navigation className="w-4 h-4" />
             <span>{t.bottomMaps}</span>
           </button>
         </div>
@@ -2890,3 +3579,5 @@ Extract liters, pricePerLiter, and totalAmount as pure numbers without commas or
     </div>
   );
 }
+
+
