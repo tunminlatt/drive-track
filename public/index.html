@@ -1,14 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="my">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Yangon DriveTrack</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Maersk Drive Track</title>
+    <meta name="description" content="8 km/L Mileage Tracker, Weekly Report & Fuel Claims" />
+
+    <!-- PWA & Mobile App Meta Tags -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#00243D" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Maersk Drive" />
+
+    <!-- App Icons -->
+    <link rel="icon" type="image/svg+xml" href="/maersk-icon-192.svg" />
+    <link rel="apple-touch-icon" href="/maersk-icon-192.svg" />
+
+    <!-- Puter.js AI SDK (Free Client-Side Receipt OCR) -->
     <script src="https://js.puter.com/v2/"></script>
   </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+  <body class="bg-slate-900 text-slate-100 antialiased selection:bg-[#42B0D5] selection:text-[#00243D]">
     <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Register Service Worker for App Installation -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker
+            .register('/sw.js')
+            .then((reg) => console.log('SW registered:', reg.scope))
+            .catch((err) => console.log('SW registration failed:', err));
+        });
+      }
+    </script>
   </body>
 </html>
